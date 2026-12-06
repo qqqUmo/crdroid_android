@@ -1,4 +1,4 @@
-name: Build crDroid 13.1 (17.0, topaz)
+name: Build crDroid 17.0 (topaz, latest)
 
 on:
   workflow_dispatch:
@@ -11,6 +11,9 @@ on:
       target:
         description: make target
         default: bacon
+      manifest_ref:
+        description: 'Manifest ref to init (empty = latest 17.0 branch tip)'
+        default: ''
       wait_for_fix:
         description: On failure, keep the tree and wait for a pushed fix instead of exiting
         type: boolean
@@ -30,12 +33,12 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  # crDroid 17.0 is based on LineageOS 24.0 (Android 17)
+  # crDroid 17.0 is based on LineageOS 24.0 (Android 17). The manifest is taken
+  # from the tip of this branch unless manifest_ref pins a specific commit.
   LOS_BRANCH: "17.0"
-  # crDroid 13.1: the manifest as of vendor/crdroid 15b1b035 "Bump to version 13.1"
-  # (2026-11-07); ci/pin_13.1.xml pins every upstream project to that point.
-  MANIFEST_REV: 823087de2860e9fb1f1cd7ce8493693ace73e7ad
   DEVICE: topaz
+  # Extra flashables published with every ROM release (see extras/).
+  EXTRAS_DIR: extras
   # GitHub kills the job at 360 min; leave room to save ccache + upload.
   JOB_BUDGET_MIN: 335
 
@@ -135,12 +138,15 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p src && cd src
-          repo init -u https://github.com/crdroidandroid/android.git -b "$MANIFEST_REV" \
+          ref="${{ inputs.manifest_ref }}"
+          ref="${ref:-$LOS_BRANCH}"
+          echo "Manifest ref: $ref"
+          echo "MANIFEST_REF=$ref" >> "$GITHUB_ENV"
+          repo init -u https://github.com/crdroidandroid/android.git -b "$ref" \
             --git-lfs --depth=1 --no-clone-bundle -g default,-mips,-darwin,-notdefault
           mkdir -p .repo/local_manifests
           cp "$GITHUB_WORKSPACE/manifests/local_manifests.xml" .repo/local_manifests/
           cp "$GITHUB_WORKSPACE/manifests/ci/remove_unneeded.xml" .repo/local_manifests/
-          cp "$GITHUB_WORKSPACE/manifests/ci/pin_13.1.xml" .repo/local_manifests/
           rc=0
           "$GITHUB_WORKSPACE/manifests/ci/sync.sh" || rc=$?
           # Unused clang versions are pruned by ci/build.sh, which also knows the
@@ -237,7 +243,8 @@ jobs:
           next=$((chain - 1))
           gh workflow run build.yml -R "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" \
             -f variant="${{ inputs.variant }}" -f target="${{ inputs.target }}" \
-            -f wait_for_fix="${{ inputs.wait_for_fix }}" -f chain_left="$next"
+            -f wait_for_fix="${{ inputs.wait_for_fix }}" -f chain_left="$next" \
+            -f manifest_ref="${{ inputs.manifest_ref }}"
           echo "::notice::Started the next run (chain_left=$next); it waits for this one to finish."
 
       - name: Publish ROM to a release
@@ -250,9 +257,16 @@ jobs:
           sha256sum "$zip" > "$zip.sha256sum"
           files=("$zip" "$zip.sha256sum")
           for img in boot.img vendor_boot.img dtbo.img recovery.img; do [ -f "$img" ] && files+=("$img"); done
+          # Our flashables ride along with every ROM: the KSU-Next + SUSFS +
+          # NoMount kernel (AnyKernel3) and the VM tuning module.
+          for f in "$GITHUB_WORKSPACE/manifests/$EXTRAS_DIR"/*; do
+            [ -f "$f" ] && files+=("$f")
+          done
+          ver=$(printf '%s' "$zip" | grep -oE 'v[0-9][0-9.]*' | head -1)
           tag="${DEVICE}-$(date +%Y%m%d)-${{ github.run_number }}"
           gh release create "$tag" "${files[@]}" -R "$GITHUB_REPOSITORY" \
-            --title "crDroid 13.1 $DEVICE $(date +%Y-%m-%d)" --notes "Built by run ${{ github.run_id }} (no MIUI Camera)."
+            --title "crDroid $ver $DEVICE $(date +%Y-%m-%d)" \
+            --notes "Built by run ${{ github.run_id }} from the crDroid 17.0 manifest at ${MANIFEST_REF} (stock port kernel, no MIUI Camera). Attached: the Tapas 5.15 kernel with KernelSU-Next + SUSFS + NoMount (flash after the ROM if you want root) and the Tapas VM tuning module. Dirty flash: adb sideload the ROM zip in recovery; /data is kept."
 
       - name: Drop the saved out/ state
         if: success()
