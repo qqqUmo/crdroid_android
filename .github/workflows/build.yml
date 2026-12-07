@@ -266,7 +266,7 @@ jobs:
           tag="${DEVICE}-$(date +%Y%m%d)-${{ github.run_number }}"
           gh release create "$tag" "${files[@]}" -R "$GITHUB_REPOSITORY" \
             --title "crDroid $ver $DEVICE $(date +%Y-%m-%d)" \
-            --notes "Built by run ${{ github.run_id }} from the crDroid 17.0 manifest at ${MANIFEST_REF} (stock port kernel, no MIUI Camera). Attached: the Tapas 5.15 kernel with KernelSU-Next + SUSFS + NoMount (flash after the ROM if you want root) and the Tapas VM tuning module. Dirty flash: adb sideload the ROM zip in recovery; /data is kept."
+            --notes "Built by run ${{ github.run_id }} from the crDroid 17.0 manifest at ${MANIFEST_REF} (stock port kernel, no MIUI Camera; KProfiles app included in system_ext). Attached: the Tapas 5.15 kernel with KernelSU-Next + SUSFS + NoMount + Kprofiles (flash after the ROM if you want root), and the Tapas VM tuning module. KProfiles mode switching needs that kernel: flash it, then Settings > Battery > KProfiles. Dirty flash: adb sideload the ROM zip in recovery; /data is kept."
 
       - name: Drop the saved out/ state
         if: success()
