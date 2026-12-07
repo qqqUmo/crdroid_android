@@ -52,4 +52,8 @@
     <!-- Extra trees Dolby -->
     <project path="hardware/dolby" name="BaranAspect-Development/android_hardware_dolby" remote="gh" revision="bka" />
 
+    <!-- KProfiles settings app; the Kprofiles kernel driver ships with the extras
+         kernel zip and the device/sepolicy glue is applied by ci/build.sh -->
+    <project path="packages/apps/KProfiles" name="yaap/packages_apps_KProfiles" remote="gh" revision="seventeen" />
+
 </manifest>

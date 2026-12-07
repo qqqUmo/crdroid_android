@@ -237,6 +237,39 @@ free_disk_swap() {
     df -h / | tail -1
 }
 
+# KProfiles: the Sype0 device trees ship neither the settings app nor policy for
+# the driver node (the driver itself comes with the extras kernel zip). Include
+# the module and add what the app needs: the type and genfs labels in the
+# system_ext public policy, the grants in the system_ext private policy, plus
+# the init chown the app's init.kprofiles.rc performs. Applied to the synced
+# checkouts every attempt, so a re-sync cannot leave the build without it.
+apply_kprofiles() {
+    local dev=device/xiaomi/topaz sepol=device/xiaomi/sepolicy
+    if [ -f "$dev/device.mk" ] && ! grep -q '^PRODUCT_PACKAGES += KProfiles$' "$dev/device.mk"; then
+        printf '\n# KProfiles (added by CI)\nPRODUCT_PACKAGES += KProfiles\n' >> "$dev/device.mk"
+    fi
+    [ -d "$sepol/public" ] && [ -d "$sepol/private" ] || return 0
+    if [ ! -f "$sepol/public/kprofiles.te" ]; then
+        cat > "$sepol/public/kprofiles.te" <<'EOF'
+# KProfiles driver nodes (/sys/kernel/kprofiles, module parameter auto_kp)
+type sysfs_kprofiles, sysfs_type, fs_type;
+EOF
+        cat > "$sepol/public/genfs_contexts" <<'EOF'
+genfscon sysfs /module/kprofiles/parameters/auto_kp u:object_r:sysfs_kprofiles:s0
+genfscon sysfs /kernel/kprofiles/kp_mode u:object_r:sysfs_kprofiles:s0
+EOF
+        cat > "$sepol/private/kprofiles.te" <<'EOF'
+# KProfiles settings app (system_ext, shared system uid)
+allow system_app sysfs_kprofiles:file rw_file_perms;
+
+# init.kprofiles.rc chowns both nodes to system
+allow init sysfs_kprofiles:file { setattr };
+EOF
+        echo "[+] KProfiles: device.mk + sepolicy patched"
+    fi
+}
+
+
 exec 3>&1 4>&2
 exec > >(tee -a /build/prep.log) 2>&1
 echo "== preparation, attempt ${ATTEMPT:-1} $(date -u +%T)"
@@ -267,6 +300,7 @@ if [ -n "$missing" ]; then
 fi
 
 echo "cts present: $([ -d cts ] && echo yes || echo no)"
+apply_kprofiles
 shim_repo_manifest
 exec 1>&3 2>&4 3>&- 4>&-
 
