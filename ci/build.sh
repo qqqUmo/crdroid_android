@@ -239,31 +239,42 @@ free_disk_swap() {
 
 # KProfiles: the Sype0 device trees ship neither the settings app nor policy for
 # the driver node (the driver itself comes with the extras kernel zip). Include
-# the module and add what the app needs: the type and genfs labels in the
-# system_ext public policy, the grants in the system_ext private policy, plus
-# the init chown the app's init.kprofiles.rc performs. Applied to the synced
-# checkouts every attempt, so a re-sync cannot leave the build without it.
+# the module and add what the app needs: the type, the genfs labels and the
+# grants. All of it goes into the system_ext private policy: that is compiled
+# into the platform policy just like public, but a *public* type must also be
+# listed in system/sepolicy/private/compat/V.v/V.v.ignore.cil, and
+# treble_sepolicy_tests_for_release fails the build otherwise (run 48050157786).
+# Nothing outside the platform refers to the type, so private is enough.
+# Applied to the synced checkouts every attempt, so a re-sync cannot leave the
+# build without it.
 apply_kprofiles() {
     local dev=device/xiaomi/topaz sepol=device/xiaomi/sepolicy
     if [ -f "$dev/device.mk" ] && ! grep -q '^PRODUCT_PACKAGES += KProfiles$' "$dev/device.mk"; then
         printf '\n# KProfiles (added by CI)\nPRODUCT_PACKAGES += KProfiles\n' >> "$dev/device.mk"
     fi
     [ -d "$sepol/public" ] && [ -d "$sepol/private" ] || return 0
-    if [ ! -f "$sepol/public/kprofiles.te" ]; then
-        cat > "$sepol/public/kprofiles.te" <<'EOF'
+    # Drop the public-policy copy an earlier revision of this script wrote.
+    if [ -f "$sepol/public/kprofiles.te" ]; then
+        rm -f "$sepol/public/kprofiles.te"
+        if [ -f "$sepol/public/genfs_contexts" ]; then
+            sed -i '/kprofiles/d' "$sepol/public/genfs_contexts"
+            [ -s "$sepol/public/genfs_contexts" ] || rm -f "$sepol/public/genfs_contexts"
+        fi
+    fi
+    if [ ! -f "$sepol/private/kprofiles.te" ]; then
+        cat > "$sepol/private/kprofiles.te" <<'EOF'
 # KProfiles driver nodes (/sys/kernel/kprofiles, module parameter auto_kp)
 type sysfs_kprofiles, sysfs_type, fs_type;
-EOF
-        cat > "$sepol/public/genfs_contexts" <<'EOF'
-genfscon sysfs /module/kprofiles/parameters/auto_kp u:object_r:sysfs_kprofiles:s0
-genfscon sysfs /kernel/kprofiles/kp_mode u:object_r:sysfs_kprofiles:s0
-EOF
-        cat > "$sepol/private/kprofiles.te" <<'EOF'
+
 # KProfiles settings app (system_ext, shared system uid)
 allow system_app sysfs_kprofiles:file rw_file_perms;
 
 # init.kprofiles.rc chowns both nodes to system
 allow init sysfs_kprofiles:file { setattr };
+EOF
+        cat > "$sepol/private/genfs_contexts" <<'EOF'
+genfscon sysfs /module/kprofiles/parameters/auto_kp u:object_r:sysfs_kprofiles:s0
+genfscon sysfs /kernel/kprofiles/kp_mode u:object_r:sysfs_kprofiles:s0
 EOF
         echo "[+] KProfiles: device.mk + sepolicy patched"
     fi
