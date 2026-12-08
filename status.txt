@@ -1,0 +1,413 @@
+run: https://github.com/qqqUmo/crdroid_android/actions/runs/48118635735
+attempt: 1  rc: 0  state: success  time: 2026-12-08T21:28:10Z  minutes_left: 50
+/dev/root       145G  101G   45G  70% /
+/dev/loop0      300G   35G  264G  12% /build/src
+/dev/loop1      400G   49G  349G  13% /build/src/out
+---- preparation ----
+== preparation, attempt 1 18:08:25
+prebuilts/clang/host/linux-x86/clang-r574158 is not in the synced tree, assuming it is unused
+Pruning prebuilts/clang/host/linux-x86/clang-r547379 (keeping: clang-r574158 clang-r584948 clang-r584948b clang-r596125)
+Pruning prebuilts/clang/host/linux-x86/clang-r563880c (keeping: clang-r574158 clang-r584948 clang-r584948b clang-r596125)
+Pruning prebuilts/rust-toolchain/linux-musl-x86/1.91.1 (default is 1.93.1)
+Pruning prebuilts/rust-toolchain/linux-musl-x86/1.92.0 (default is 1.93.1)
+Pruning prebuilts/rust-toolchain/linux-x86/1.91.1 (default is 1.93.1)
+Pruning prebuilts/rust-toolchain/linux-x86/1.92.0 (default is 1.93.1)
+Normalizing source mtimes
+Saved state: s1796745531.
+Projects changed since the saved state:
+Restoring out/ without the build outputs
+Warning : decompression does not support multi-threading
+23G	out
+/dev/root       145G   59G   86G  41% /
+/dev/loop1      400G  3.3G  395G   1% /build/src/out
+
+... A new version of repo (2.74) is available.
+... New version is available at: /build/src/.repo/repo/repo
+... The launcher is run from: /usr/local/bin/repo
+!!! The launcher is not writable.  Please talk to your sysadmin or distro
+!!! to get an update installed.
+
+cts present: yes
+[+] KProfiles: device.mk + sepolicy patched
+---- errors ----
+1578:fatal: not a git repository (or any parent up to mount point /build)
+1579-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1580:fatal: not a git repository (or any parent up to mount point /build)
+1581-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1582:fatal: not a git repository (or any parent up to mount point /build)
+1583-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1584:fatal: not a git repository (or any parent up to mount point /build)
+1585-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1586:fatal: not a git repository (or any parent up to mount point /build)
+1587-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1588:fatal: not a git repository (or any parent up to mount point /build)
+1589-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1590:fatal: not a git repository (or any parent up to mount point /build)
+1591-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1592:fatal: not a git repository (or any parent up to mount point /build)
+1593-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1594:fatal: not a git repository (or any parent up to mount point /build)
+1595-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1596:fatal: not a git repository (or any parent up to mount point /build)
+1597-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1598:fatal: not a git repository (or any parent up to mount point /build)
+1599-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1600:fatal: not a git repository (or any parent up to mount point /build)
+1601-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1602:fatal: not a git repository (or any parent up to mount point /build)
+1603-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1604:fatal: not a git repository (or any parent up to mount point /build)
+1605-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1606:fatal: not a git repository (or any parent up to mount point /build)
+1607-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1608:fatal: not a git repository (or any parent up to mount point /build)
+1609-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1610:fatal: not a git repository (or any parent up to mount point /build)
+1611-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1612:fatal: not a git repository (or any parent up to mount point /build)
+1613-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1614:fatal: not a git repository (or any parent up to mount point /build)
+1615-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1616:fatal: not a git repository (or any parent up to mount point /build)
+1617-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1618:fatal: not a git repository (or any parent up to mount point /build)
+1619-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1620:fatal: not a git repository (or any parent up to mount point /build)
+1621-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1622:fatal: not a git repository (or any parent up to mount point /build)
+1623-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1624:fatal: not a git repository (or any parent up to mount point /build)
+1625-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1626:fatal: not a git repository (or any parent up to mount point /build)
+1627-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1628:fatal: not a git repository (or any parent up to mount point /build)
+1629-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1630:fatal: not a git repository (or any parent up to mount point /build)
+1631-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1632:fatal: not a git repository (or any parent up to mount point /build)
+1633-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1634:fatal: not a git repository (or any parent up to mount point /build)
+1635-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1636:fatal: not a git repository (or any parent up to mount point /build)
+1637-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1638:fatal: not a git repository (or any parent up to mount point /build)
+1639-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1640:fatal: not a git repository (or any parent up to mount point /build)
+1641-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1642:fatal: not a git repository (or any parent up to mount point /build)
+1643-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1644:fatal: not a git repository (or any parent up to mount point /build)
+1645-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1646:fatal: not a git repository (or any parent up to mount point /build)
+1647-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1648:fatal: not a git repository (or any parent up to mount point /build)
+1649-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1650:fatal: not a git repository (or any parent up to mount point /build)
+1651-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1652:fatal: not a git repository (or any parent up to mount point /build)
+1653-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1654:fatal: not a git repository (or any parent up to mount point /build)
+1655-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1656:fatal: not a git repository (or any parent up to mount point /build)
+1657-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1658:fatal: not a git repository (or any parent up to mount point /build)
+1659-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1660:fatal: not a git repository (or any parent up to mount point /build)
+1661-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1662:fatal: not a git repository (or any parent up to mount point /build)
+1663-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1664:fatal: not a git repository (or any parent up to mount point /build)
+1665-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1666:fatal: not a git repository (or any parent up to mount point /build)
+1667-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1668:fatal: not a git repository (or any parent up to mount point /build)
+1669-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1670:fatal: not a git repository (or any parent up to mount point /build)
+1671-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1672:fatal: not a git repository (or any parent up to mount point /build)
+1673-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1674:fatal: not a git repository (or any parent up to mount point /build)
+1675-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1676:fatal: not a git repository (or any parent up to mount point /build)
+1677-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1678:fatal: not a git repository (or any parent up to mount point /build)
+1679-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1680:fatal: not a git repository (or any parent up to mount point /build)
+1681-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1682:fatal: not a git repository (or any parent up to mount point /build)
+1683-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1684:fatal: not a git repository (or any parent up to mount point /build)
+1685-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1686:fatal: not a git repository (or any parent up to mount point /build)
+1687-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1688:fatal: not a git repository (or any parent up to mount point /build)
+1689-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1690:fatal: not a git repository (or any parent up to mount point /build)
+1691-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1692:fatal: not a git repository (or any parent up to mount point /build)
+1693-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1694:fatal: not a git repository (or any parent up to mount point /build)
+1695-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1696:fatal: not a git repository (or any parent up to mount point /build)
+1697-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1698:fatal: not a git repository (or any parent up to mount point /build)
+1699-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1700:fatal: not a git repository (or any parent up to mount point /build)
+1701-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1702:fatal: not a git repository (or any parent up to mount point /build)
+1703-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1704:fatal: not a git repository (or any parent up to mount point /build)
+1705-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1706:fatal: not a git repository (or any parent up to mount point /build)
+1707-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1708:fatal: not a git repository (or any parent up to mount point /build)
+1709-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1710:fatal: not a git repository (or any parent up to mount point /build)
+1711-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1712:fatal: not a git repository (or any parent up to mount point /build)
+1713-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1714:fatal: not a git repository (or any parent up to mount point /build)
+1715-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1716:fatal: not a git repository (or any parent up to mount point /build)
+1717-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1718:fatal: not a git repository (or any parent up to mount point /build)
+1719-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1720:fatal: not a git repository (or any parent up to mount point /build)
+1721-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1722:fatal: not a git repository (or any parent up to mount point /build)
+1723-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1724:fatal: not a git repository (or any parent up to mount point /build)
+1725-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1726:fatal: not a git repository (or any parent up to mount point /build)
+1727-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1728:fatal: not a git repository (or any parent up to mount point /build)
+1729-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1730:fatal: not a git repository (or any parent up to mount point /build)
+1731-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1732:fatal: not a git repository (or any parent up to mount point /build)
+1733-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1734:fatal: not a git repository (or any parent up to mount point /build)
+1735-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1736:fatal: not a git repository (or any parent up to mount point /build)
+1737-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1738:fatal: not a git repository (or any parent up to mount point /build)
+1739-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1740:fatal: not a git repository (or any parent up to mount point /build)
+1741-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1742:fatal: not a git repository (or any parent up to mount point /build)
+1743-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1744:fatal: not a git repository (or any parent up to mount point /build)
+1745-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1746:fatal: not a git repository (or any parent up to mount point /build)
+1747-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1748:fatal: not a git repository (or any parent up to mount point /build)
+1749-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1750:fatal: not a git repository (or any parent up to mount point /build)
+1751-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1752:fatal: not a git repository (or any parent up to mount point /build)
+1753-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1754:fatal: not a git repository (or any parent up to mount point /build)
+1755-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1756:fatal: not a git repository (or any parent up to mount point /build)
+1757-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1758:fatal: not a git repository (or any parent up to mount point /build)
+1759-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1760:fatal: not a git repository (or any parent up to mount point /build)
+1761-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1762:fatal: not a git repository (or any parent up to mount point /build)
+1763-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1764:fatal: not a git repository (or any parent up to mount point /build)
+1765-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1766:fatal: not a git repository (or any parent up to mount point /build)
+1767-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1768:fatal: not a git repository (or any parent up to mount point /build)
+1769-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1770:fatal: not a git repository (or any parent up to mount point /build)
+1771-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1772:fatal: not a git repository (or any parent up to mount point /build)
+1773-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1774:fatal: not a git repository (or any parent up to mount point /build)
+1775-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1776:fatal: not a git repository (or any parent up to mount point /build)
+1777-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1778:fatal: not a git repository (or any parent up to mount point /build)
+1779-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1780:fatal: not a git repository (or any parent up to mount point /build)
+1781-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1782:fatal: not a git repository (or any parent up to mount point /build)
+1783-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1784:fatal: not a git repository (or any parent up to mount point /build)
+1785-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1786:fatal: not a git repository (or any parent up to mount point /build)
+1787-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1788:fatal: not a git repository (or any parent up to mount point /build)
+1789-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1790:fatal: not a git repository (or any parent up to mount point /build)
+1791-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1792:fatal: not a git repository (or any parent up to mount point /build)
+1793-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1794:fatal: not a git repository (or any parent up to mount point /build)
+1795-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1796:fatal: not a git repository (or any parent up to mount point /build)
+1797-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1798:fatal: not a git repository (or any parent up to mount point /build)
+1799-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1800:fatal: not a git repository (or any parent up to mount point /build)
+1801-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1802:fatal: not a git repository (or any parent up to mount point /build)
+1803-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1804:fatal: not a git repository (or any parent up to mount point /build)
+1805-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1806:fatal: not a git repository (or any parent up to mount point /build)
+1807-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1808:fatal: not a git repository (or any parent up to mount point /build)
+1809-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1810:fatal: not a git repository (or any parent up to mount point /build)
+1811-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1812:fatal: not a git repository (or any parent up to mount point /build)
+1813-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1814:fatal: not a git repository (or any parent up to mount point /build)
+1815-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1816:fatal: not a git repository (or any parent up to mount point /build)
+1817-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1818:fatal: not a git repository (or any parent up to mount point /build)
+1819-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1820:fatal: not a git repository (or any parent up to mount point /build)
+1821-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1822:fatal: not a git repository (or any parent up to mount point /build)
+1823-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1824:fatal: not a git repository (or any parent up to mount point /build)
+1825-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1826:fatal: not a git repository (or any parent up to mount point /build)
+1827-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1828:fatal: not a git repository (or any parent up to mount point /build)
+1829-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1830:fatal: not a git repository (or any parent up to mount point /build)
+1831-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1832:fatal: not a git repository (or any parent up to mount point /build)
+1833-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1834:fatal: not a git repository (or any parent up to mount point /build)
+1835-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1836:fatal: not a git repository (or any parent up to mount point /build)
+1837-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1838:fatal: not a git repository (or any parent up to mount point /build)
+1839-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1840:fatal: not a git repository (or any parent up to mount point /build)
+1841-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1842:fatal: not a git repository (or any parent up to mount point /build)
+1843-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1844:fatal: not a git repository (or any parent up to mount point /build)
+1845-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1846:fatal: not a git repository (or any parent up to mount point /build)
+1847-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1848:fatal: not a git repository (or any parent up to mount point /build)
+1849-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1850:fatal: not a git repository (or any parent up to mount point /build)
+1851-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1852:fatal: not a git repository (or any parent up to mount point /build)
+1853-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1854:fatal: not a git repository (or any parent up to mount point /build)
+1855-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1856:fatal: not a git repository (or any parent up to mount point /build)
+1857-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1858:fatal: not a git repository (or any parent up to mount point /build)
+1859-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1860:fatal: not a git repository (or any parent up to mount point /build)
+1861-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1862:fatal: not a git repository (or any parent up to mount point /build)
+1863-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1864:fatal: not a git repository (or any parent up to mount point /build)
+1865-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1866:fatal: not a git repository (or any parent up to mount point /build)
+1867-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1868:fatal: not a git repository (or any parent up to mount point /build)
+1869-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1870:fatal: not a git repository (or any parent up to mount point /build)
+1871-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1872:fatal: not a git repository (or any parent up to mount point /build)
+1873-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1874:fatal: not a git repository (or any parent up to mount point /build)
+1875-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+1876:fatal: not a git repository (or any parent up to mount point /build)
+1877-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+---- tail ----
+frameworks/base/telephony/java/android/telephony/TelephonyManager.java:12450: warning: Could not resolve a class called 'TelephonyIntents' in 'method android.telephony.TelephonyManager.setSimPowerStateForSlot(int, int)' (ErrorWhenNew) [UnresolvedLink]
+frameworks/base/telephony/java/android/telephony/TelephonyManager.java:17410: warning: Could not resolve a class called 'CarrierBandwidth' in 'field TelephonyManager.CAPABILITY_SECONDARY_LINK_BANDWIDTH_VISIBLE' (ErrorWhenNew) [UnresolvedLink]
+frameworks/base/telephony/java/android/telephony/TelephonyManager.java:17411: warning: Could not resolve a class called 'CarrierBandwidth' in 'field TelephonyManager.CAPABILITY_SECONDARY_LINK_BANDWIDTH_VISIBLE' (ErrorWhenNew) [UnresolvedLink]
+frameworks/base/telephony/java/android/telephony/ThermalMitigationRequest.java:30: warning: Could not resolve a class called 'ThermalMitigationResult' in 'class android.telephony.ThermalMitigationRequest' (ErrorWhenNew) [UnresolvedLink]
+frameworks/base/telephony/java/android/telephony/ThermalMitigationRequest.java:37: warning: Could not resolve a class called 'ThermalMitigationResult' in 'field ThermalMitigationRequest.THERMAL_MITIGATION_ACTION_DATA_THROTTLING' (ErrorWhenNew) [UnresolvedLink]
+frameworks/base/telephony/java/android/telephony/ThermalMitigationRequest.java:48: warning: Could not resolve a class called 'ThermalMitigationResult' in 'field ThermalMitigationRequest.THERMAL_MITIGATION_ACTION_VOICE_ONLY' (ErrorWhenNew) [UnresolvedLink]
+frameworks/base/telephony/java/android/telephony/ThermalMitigationRequest.java:61: warning: Could not resolve a class called 'ThermalMitigationResult' in 'field ThermalMitigationRequest.THERMAL_MITIGATION_ACTION_RADIO_OFF' (ErrorWhenNew) [UnresolvedLink]
+frameworks/base/telephony/java/android/telephony/data/DataService.java:558: warning: Could not resolve a class called 'SubscriptionManager' in 'method android.telephony.data.DataService.DataServiceProvider.notifyImsDataNetwork(int, int, int, int, java.util.concurrent.Executor, java.util.function.Consumer<java.lang.Integer>)' (ErrorWhenNew) [UnresolvedLink]
+frameworks/base/telephony/java/android/telephony/euicc/EuiccManager.java:184: warning: Could not resolve a class called 'android.permission' as could not find a class called 'permission' in 'package android' (ErrorWhenNew) [UnresolvedLink]
+frameworks/base/telephony/java/android/telephony/euicc/EuiccManager.java:207: warning: Could not resolve a class called 'android.permission' as could not find a class called 'permission' in 'package android' (ErrorWhenNew) [UnresolvedLink]
+frameworks/base/telephony/java/android/telephony/euicc/EuiccManager.java:231: warning: Could not resolve a class called 'android.permission' as could not find a class called 'permission' in 'package android' (ErrorWhenNew) [UnresolvedLink]
+frameworks/base/telephony/java/android/telephony/ims/ImsCallProfile.java:493: warning: Could not resolve a class called 'com.android.internal.telephony.imsphone.ImsPhoneConnection' as could not find a package or class called 'imsphone' in 'package com.android.internal.telephony' (ErrorWhenNew) [UnresolvedLink]
+frameworks/base/telephony/java/android/telephony/ims/ImsCallSessionListener.java:644: warning: Could not resolve a class called 'com.android.internal.telephony.Phone' as could not find a class called 'Phone' in 'package com.android.internal.telephony' (ErrorWhenNew) [UnresolvedLink]
+frameworks/base/telephony/java/android/telephony/ims/ImsCallSessionListener.java:645: warning: Could not resolve a class called 'com.android.internal.telephony.Phone' as could not find a class called 'Phone' in 'package com.android.internal.telephony' (ErrorWhenNew) [UnresolvedLink]
+frameworks/base/telephony/java/android/telephony/ims/ImsCallSessionListener.java:646: warning: Could not resolve a class called 'com.android.internal.telephony.Phone' as could not find a class called 'Phone' in 'package com.android.internal.telephony' (ErrorWhenNew) [UnresolvedLink]
+frameworks/base/telephony/java/android/telephony/ims/ImsCallSessionListener.java:647: warning: Could not resolve a class called 'com.android.internal.telephony.Phone' as could not find a class called 'Phone' in 'package com.android.internal.telephony' (ErrorWhenNew) [UnresolvedLink]
+frameworks/base/telephony/java/android/telephony/ims/ImsRcsManager.java:298: warning: Could not resolve a class called 'RegistrationCallback' in 'method android.telephony.ims.ImsRcsManager.unregisterImsRegistrationCallback(android.telephony.ims.RegistrationManager.RegistrationCallback)' (ErrorWhenNew) [UnresolvedLink]
+frameworks/base/telephony/java/android/telephony/ims/ImsVideoCallProvider.java:188: warning: Could not resolve a class called 'Connection.VideoProvider' as could not find a package or class called 'Connection' in 'method android.telephony.ims.ImsVideoCallProvider.onSetCamera(String)' (ErrorWhenNew) [UnresolvedLink]
+frameworks/base/telephony/java/android/telephony/ims/ImsVideoCallProvider.java:198: warning: Could not resolve a class called 'Connection.VideoProvider' as could not find a package or class called 'Connection' in 'method android.telephony.ims.ImsVideoCallProvider.onSetCamera(String, int)' (ErrorWhenNew) [UnresolvedLink]
+frameworks/base/telephony/java/android/telephony/ims/ImsVideoCallProvider.java:203: warning: Could not resolve a class called 'Connection.VideoProvider' as could not find a package or class called 'Connection' in 'method android.telephony.ims.ImsVideoCallProvider.onSetPreviewSurface(android.view.Surface)' (ErrorWhenNew) [UnresolvedLink]
+frameworks/base/telephony/java/android/telephony/ims/ImsVideoCallProvider.java:206: warning: Could not resolve a class called 'Connection.VideoProvider' as could not find a package or class called 'Connection' in 'method android.telephony.ims.ImsVideoCallProvider.onSetDisplaySurface(android.view.Surface)' (ErrorWhenNew) [UnresolvedLink]
+frameworks/base/telephony/java/android/telephony/ims/ImsVideoCallProvider.java:209: warning: Could not resolve a class called 'Connection.VideoProvider' as could not find a package or class called 'Connection' in 'method android.telephony.ims.ImsVideoCallProvider.onSetDeviceOrientation(int)' (ErrorWhenNew) [UnresolvedLink]
+frameworks/base/telephony/java/android/telephony/ims/ImsVideoCallProvider.java:212: warning: Could not resolve a class called 'Connection.VideoProvider' as could not find a package or class called 'Connection' in 'method android.telephony.ims.ImsVideoCallProvider.onSetZoom(float)' (ErrorWhenNew) [UnresolvedLink]
+frameworks/base/telephony/java/android/telephony/ims/ImsVideoCallProvider.java:215: warning: Could not resolve a class called 'Connection.VideoProvider' as could not find a package or class called 'Connection' in 'method android.telephony.ims.ImsVideoCallProvider.onSendSessionModifyRequest(android.telecom.VideoProfile, android.telecom.VideoProfile)' (ErrorWhenNew) [UnresolvedLink]
+frameworks/base/telephony/java/android/telephony/ims/ImsVideoCallProvider.java:219: warning: Could not resolve a class called 'Connection.VideoProvider' as could not find a package or class called 'Connection' in 'method android.telephony.ims.ImsVideoCallProvider.onSendSessionModifyResponse(android.telecom.VideoProfile)' (ErrorWhenNew) [UnresolvedLink]
+frameworks/base/telephony/java/android/telephony/ims/ImsVideoCallProvider.java:222: warning: Could not resolve a class called 'Connection.VideoProvider' as could not find a package or class called 'Connection' in 'method android.telephony.ims.ImsVideoCallProvider.onRequestCameraCapabilities()' (ErrorWhenNew) [UnresolvedLink]
+frameworks/base/telephony/java/android/telephony/ims/ImsVideoCallProvider.java:225: warning: Could not resolve a class called 'Connection.VideoProvider' as could not find a package or class called 'Connection' in 'method android.telephony.ims.ImsVideoCallProvider.onRequestCallDataUsage()' (ErrorWhenNew) [UnresolvedLink]
+frameworks/base/telephony/java/android/telephony/ims/ImsVideoCallProvider.java:228: warning: Could not resolve a class called 'Connection.VideoProvider' as could not find a package or class called 'Connection' in 'method android.telephony.ims.ImsVideoCallProvider.onSetPauseImage(android.net.Uri)' (ErrorWhenNew) [UnresolvedLink]
+frameworks/base/telephony/java/android/telephony/ims/ImsVideoCallProvider.java:231: warning: Could not resolve a class called 'Connection.VideoProvider' as could not find a package or class called 'Connection' in 'method android.telephony.ims.ImsVideoCallProvider.receiveSessionModifyRequest(android.telecom.VideoProfile)' (ErrorWhenNew) [UnresolvedLink]
+frameworks/base/telephony/java/android/telephony/ims/ImsVideoCallProvider.java:241: warning: Could not resolve a class called 'Connection.VideoProvider' as could not find a package or class called 'Connection' in 'method android.telephony.ims.ImsVideoCallProvider.receiveSessionModifyResponse(int, android.telecom.VideoProfile, android.telecom.VideoProfile)' (ErrorWhenNew) [UnresolvedLink]
+frameworks/base/telephony/java/android/telephony/ims/ImsVideoCallProvider.java:252: warning: Could not resolve a class called 'Connection.VideoProvider' as could not find a package or class called 'Connection' in 'method android.telephony.ims.ImsVideoCallProvider.handleCallSessionEvent(int)' (ErrorWhenNew) [UnresolvedLink]
+frameworks/base/telephony/java/android/telephony/ims/ImsVideoCallProvider.java:262: warning: Could not resolve a class called 'Connection.VideoProvider' as could not find a package or class called 'Connection' in 'method android.telephony.ims.ImsVideoCallProvider.changePeerDimensions(int, int)' (ErrorWhenNew) [UnresolvedLink]
+frameworks/base/telephony/java/android/telephony/ims/ImsVideoCallProvider.java:272: warning: Could not resolve a class called 'Connection.VideoProvider' as could not find a package or class called 'Connection' in 'method android.telephony.ims.ImsVideoCallProvider.changeCallDataUsage(long)' (ErrorWhenNew) [UnresolvedLink]
+frameworks/base/telephony/java/android/telephony/ims/ImsVideoCallProvider.java:282: warning: Could not resolve a class called 'Connection.VideoProvider' as could not find a package or class called 'Connection' in 'method android.telephony.ims.ImsVideoCallProvider.changeCameraCapabilities(android.telecom.VideoProfile.CameraCapabilities)' (ErrorWhenNew) [UnresolvedLink]
+frameworks/base/telephony/java/android/telephony/ims/ImsVideoCallProvider.java:292: warning: Could not resolve a class called 'Connection.VideoProvider' as could not find a package or class called 'Connection' in 'method android.telephony.ims.ImsVideoCallProvider.changeVideoQuality(int)' (ErrorWhenNew) [UnresolvedLink]
+frameworks/base/telephony/java/android/telephony/ims/RcsUceAdapter.java:798: warning: Could not resolve a class called 'subid' in 'method android.telephony.ims.RcsUceAdapter.addOnPublishStateChangedListener(java.util.concurrent.Executor, android.telephony.ims.RcsUceAdapter.OnPublishStateChangedListener)' (ErrorWhenNew) [UnresolvedLink]
+frameworks/base/telephony/java/android/telephony/ims/SipDelegateManager.java:317: warning: Could not resolve a class called 'CarrierConfigManager.Ims' as could not find a package or class called 'CarrierConfigManager' in 'method android.telephony.ims.SipDelegateManager.isSupported()' (ErrorWhenNew) [UnresolvedLink]
+frameworks/base/telephony/java/android/telephony/mbms/vendor/MbmsGroupCallServiceBase.java:189: warning: Could not resolve a class called 'MbmsErrors.InitializationErrtrors' as could not find a class called 'InitializationErrtrors' in 'class android.telephony.mbms.MbmsErrors' (ErrorWhenNew) [UnresolvedLink]
+frameworks/base/wifi/java/src/android/net/wifi/nl80211/WifiNl80211Manager.java:933: warning: Could not resolve a class called 'com.android.server.wifi.SupplicantStaIfaceHal' as could not find a package or class called 'wifi' in 'package com.android.server' (ErrorWhenNew) [UnresolvedLink]
+out/srcjars/android/Manifest.java:84: warning: Could not resolve a class called 'Set' in 'field Manifest.permission.SEND_SMS' (ErrorWhenNew) [UnresolvedLink]
+out/srcjars/android/Manifest.java:92: warning: Could not resolve a class called 'Set' in 'field Manifest.permission.RECEIVE_SMS' (ErrorWhenNew) [UnresolvedLink]
+out/srcjars/android/Manifest.java:100: warning: Could not resolve a class called 'Set' in 'field Manifest.permission.READ_SMS' (ErrorWhenNew) [UnresolvedLink]
+out/srcjars/android/Manifest.java:108: warning: Could not resolve a class called 'Set' in 'field Manifest.permission.RECEIVE_WAP_PUSH' (ErrorWhenNew) [UnresolvedLink]
+out/srcjars/android/Manifest.java:116: warning: Could not resolve a class called 'Set' in 'field Manifest.permission.RECEIVE_MMS' (ErrorWhenNew) [UnresolvedLink]
+out/srcjars/android/Manifest.java:142: warning: Could not resolve a class called 'Set' in 'field Manifest.permission.READ_CELL_BROADCASTS' (ErrorWhenNew) [UnresolvedLink]
+out/srcjars/android/Manifest.java:158: warning: Could not resolve a class called 'SurfaceControl.Transaction' as could not find a package or class called 'SurfaceControl' in 'field Manifest.permission.APPLY_PICTURE_PROFILE' (ErrorWhenNew) [UnresolvedLink]
+out/srcjars/android/Manifest.java:241: warning: Could not resolve a class called 'Set' in 'field Manifest.permission.READ_EXTERNAL_STORAGE' (ErrorWhenNew) [UnresolvedLink]
+out/srcjars/android/Manifest.java:361: warning: Could not resolve a class called 'Collection' in 'field Manifest.permission.MANAGE_MEDIA' (ErrorWhenNew) [UnresolvedLink]
+out/srcjars/android/Manifest.java:361: warning: Could not resolve a class called 'ContentResolver' in 'field Manifest.permission.MANAGE_MEDIA' (ErrorWhenNew) [UnresolvedLink]
+out/srcjars/android/Manifest.java:362: warning: Could not resolve a class called 'Collection' in 'field Manifest.permission.MANAGE_MEDIA' (ErrorWhenNew) [UnresolvedLink]
+out/srcjars/android/Manifest.java:362: warning: Could not resolve a class called 'ContentResolver' in 'field Manifest.permission.MANAGE_MEDIA' (ErrorWhenNew) [UnresolvedLink]
+out/srcjars/android/Manifest.java:363: warning: Could not resolve a class called 'Collection' in 'field Manifest.permission.MANAGE_MEDIA' (ErrorWhenNew) [UnresolvedLink]
+out/srcjars/android/Manifest.java:363: warning: Could not resolve a class called 'ContentResolver' in 'field Manifest.permission.MANAGE_MEDIA' (ErrorWhenNew) [UnresolvedLink]
+out/srcjars/android/Manifest.java:391: warning: Could not resolve a class called 'Set' in 'field Manifest.permission.ACCESS_BACKGROUND_LOCATION' (ErrorWhenNew) [UnresolvedLink]
+out/srcjars/android/Manifest.java:432: warning: Could not resolve a class called 'Set' in 'field Manifest.permission.READ_CALL_LOG' (ErrorWhenNew) [UnresolvedLink]
+out/srcjars/android/Manifest.java:449: warning: Could not resolve a class called 'Set' in 'field Manifest.permission.WRITE_CALL_LOG' (ErrorWhenNew) [UnresolvedLink]
+out/srcjars/android/Manifest.java:459: warning: Could not resolve a class called 'Set' in 'field Manifest.permission.PROCESS_OUTGOING_CALLS' (ErrorWhenNew) [UnresolvedLink]
+out/srcjars/android/Manifest.java:554: warning: Could not resolve a class called 'PhoneAccountHandle' in 'field Manifest.permission.ACCEPT_HANDOVER' (ErrorWhenNew) [UnresolvedLink]
+out/srcjars/android/Manifest.java:554: warning: Could not resolve a class called 'Uri' in 'field Manifest.permission.ACCEPT_HANDOVER' (ErrorWhenNew) [UnresolvedLink]
+out/srcjars/android/Manifest.java:681: warning: Could not resolve a class called 'Set' in 'field Manifest.permission.BODY_SENSORS_BACKGROUND' (ErrorWhenNew) [UnresolvedLink]
+out/srcjars/android/Manifest.java:3214: warning: Could not resolve a class called 'Intent' in 'field Manifest.permission.SEND_SHOW_SUSPENDED_APP_DETAILS' (ErrorWhenNew) [UnresolvedLink]
+out/srcjars/android/Manifest.java:3290: warning: Could not resolve a class called 'android.view.WindowManager.LayoutsParams' as could not find a class called 'LayoutsParams' in 'class android.view.WindowManager' (ErrorWhenNew) [UnresolvedLink]
+out/srcjars/android/Manifest.java:3428: warning: Could not resolve a class called 'PictureInPictureParams.Builder' as could not find a package or class called 'PictureInPictureParams' in 'field Manifest.permission.TV_IMPLICIT_ENTER_PIP' (ErrorWhenNew) [UnresolvedLink]
+out/srcjars/android/Manifest.java:3429: warning: Could not resolve a class called 'Activity' in 'field Manifest.permission.TV_IMPLICIT_ENTER_PIP' (ErrorWhenNew) [UnresolvedLink]
+out/srcjars/android/Manifest.java:3429: warning: Could not resolve a class called 'Activity' in 'field Manifest.permission.TV_IMPLICIT_ENTER_PIP' (ErrorWhenNew) [UnresolvedLink]
+out/srcjars/android/Manifest.java:4218: warning: Could not resolve a class called 'android.view.WindowManager.LayoutsParams' as could not find a class called 'LayoutsParams' in 'class android.view.WindowManager' (ErrorWhenNew) [UnresolvedLink]
+out/srcjars/android/Manifest.java:6147: warning: Could not resolve a class called 'DomainVerificationManager' in 'field Manifest.permission.QUERY_DOMAIN_VERIFICATION' (ErrorWhenNew) [UnresolvedLink]
+out/srcjars/android/Manifest.java:6148: warning: Could not resolve a class called 'DomainVerificationManager' in 'field Manifest.permission.QUERY_DOMAIN_VERIFICATION' (ErrorWhenNew) [UnresolvedLink]
+out/srcjars/android/Manifest.java:7070: warning: Could not resolve a class called 'Intent' in 'field Manifest.permission.SEND_DEVICE_CUSTOMIZATION_READY' (ErrorWhenNew) [UnresolvedLink]
+out/srcjars/android/Manifest.java:7076: warning: Could not resolve a class called 'Intent' in 'field Manifest.permission.RECEIVE_DEVICE_CUSTOMIZATION_READY' (ErrorWhenNew) [UnresolvedLink]
+out/srcjars/android/Manifest.java:7101: warning: Could not resolve a class called 'Intent' in 'field Manifest.permission.REVIEW_ACCESSIBILITY_SERVICES' (ErrorWhenNew) [UnresolvedLink]
+out/srcjars/android/R.java:1139: warning: Could not resolve a class called 'Intent' in 'field R.attr.attributionTags' (ErrorWhenNew) [UnresolvedLink]
+out/srcjars/android/R.java:2335: warning: Could not resolve a class called 'View' in 'field R.attr.clipToOutline' (ErrorWhenNew) [UnresolvedLink]
+out/srcjars/android/R.java:12011: warning: Could not resolve a class called 'Matrix' in 'field R.attr.scaleType' (ErrorWhenNew) [UnresolvedLink]
+out/srcjars/android/R.java:14011: warning: Could not resolve a class called 'MotionEvent' in 'field R.attr.supportsStylusHandwriting' (ErrorWhenNew) [UnresolvedLink]
+out/srcjars/android/R.java:16049: warning: Could not resolve a class called 'Activity' in 'field R.attr.usesPermissionFlags' (ErrorWhenNew) [UnresolvedLink]
+[100% 8570/8570] //frameworks/base/api:test-api-stubs-docs-non-updatable check current API
+
+#### build completed successfully (01:05:16 (hh:mm:ss)) ####
+
