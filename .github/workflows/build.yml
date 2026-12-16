@@ -257,16 +257,49 @@ jobs:
           sha256sum "$zip" > "$zip.sha256sum"
           files=("$zip" "$zip.sha256sum")
           for img in boot.img vendor_boot.img dtbo.img recovery.img; do [ -f "$img" ] && files+=("$img"); done
-          # Our flashables ride along with every ROM: the KSU-Next + SUSFS +
-          # NoMount kernel (AnyKernel3) and the VM tuning module.
+          # The newest Tapas 5.15 kernel release from the kernel repo, so a kernel
+          # built there shows up here without copying it into extras/. Falls back
+          # to the copy checked in under extras/ when there is no such release.
+          kernel_repo=qqqUmo/GKI_KernelSU_SUSFS
+          kernel_asset=
+          kernel_tag=
+          dl=$(mktemp -d)
+          rel=$(gh api "repos/$kernel_repo/releases?per_page=50" \
+            --jq '.[] | select(.draft == false and .tag_name != "nightly")
+                  | . as $r
+                  | .assets[] | select(.name | test("^5\\.15\\.[0-9]+-android13-.*-KernelSU-Next-AnyKernel3\\.zip$"))
+                  | "\($r.tag_name) \(.browser_download_url)"' | head -1 || true)
+          kernel_tag=${rel%% *}
+          kernel_url=${rel#* }
+          if [ "$kernel_url" = "$rel" ]; then kernel_url=; fi
+          if [ -n "$kernel_url" ]; then
+            kernel_asset=${kernel_url##*/}
+            if curl -fsSL --retry 3 --retry-delay 5 -o "$dl/$kernel_asset" "$kernel_url"; then
+              files+=("$dl/$kernel_asset")
+              echo "Kernel: $kernel_asset from $kernel_repo release $kernel_tag"
+            else
+              kernel_asset=
+              echo "::warning::Could not download $kernel_asset from $kernel_repo $kernel_tag, using extras/"
+            fi
+          else
+            echo "::warning::No 5.15/android13 KernelSU-Next kernel release in $kernel_repo, using extras/"
+          fi
+          # Our other flashables ride along with every ROM: the VM tuning module.
           for f in "$GITHUB_WORKSPACE/manifests/$EXTRAS_DIR"/*; do
-            [ -f "$f" ] && files+=("$f")
+            [ -f "$f" ] || continue
+            # A freshly built kernel from the kernel repo replaces the static one.
+            if [ -n "$kernel_asset" ]; then
+              case "$f" in *-AnyKernel3.zip) continue;; esac
+            fi
+            files+=("$f")
           done
+          kernel_note=
+          [ -n "$kernel_asset" ] && kernel_note=" Kernel from $kernel_repo $kernel_tag: $kernel_asset."
           ver=$(printf '%s' "$zip" | grep -oE 'v[0-9][0-9.]*' | head -1)
           tag="${DEVICE}-$(date +%Y%m%d)-${{ github.run_number }}"
           gh release create "$tag" "${files[@]}" -R "$GITHUB_REPOSITORY" \
             --title "crDroid $ver $DEVICE $(date +%Y-%m-%d)" \
-            --notes "Built by run ${{ github.run_id }} from the crDroid 17.0 manifest at ${MANIFEST_REF} (stock port kernel, no MIUI Camera; KProfiles app included in system_ext). Attached: the Tapas 5.15 kernel with KernelSU-Next + SUSFS + NoMount + Kprofiles (flash after the ROM if you want root), and the Tapas VM tuning module. KProfiles mode switching needs that kernel: flash it, then Settings > Battery > KProfiles. Dirty flash: adb sideload the ROM zip in recovery; /data is kept."
+            --notes "Built by run ${{ github.run_id }} from the crDroid 17.0 manifest at ${MANIFEST_REF} (stock port kernel, no MIUI Camera; KProfiles app included in system_ext). Attached: the Tapas 5.15 kernel with KernelSU-Next + SUSFS + NoMount + Kprofiles (flash after the ROM if you want root), and the Tapas VM tuning module.${kernel_note} KProfiles mode switching needs that kernel: flash it, then Settings > Battery > KProfiles. Dirty flash: adb sideload the ROM zip in recovery; /data is kept."
 
       - name: Drop the saved out/ state
         if: success()
