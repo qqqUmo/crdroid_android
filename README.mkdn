@@ -24,14 +24,16 @@ Personal fork of [crdroidandroid/android](https://github.com/crdroidandroid/andr
 
 3. **Run workflow.** One run fits ~5.5 h of building; if the build is not finished it saves `out/` to the `ci-out-state` release and starts the next run to continue. The build usually takes a few chained runs. It stops chaining on a real build error, a full disk, or too little progress.
 
-When the build finishes, the **Publish ROM to a release** step creates release `topaz-YYYYMMDD-<run_number>` with:
+When the build finishes, the **Publish ROM to a release** step creates release `topaz-YYYYMMDD-<run_number>`. GitHub shows release assets alphabetically, so each file is uploaded with a two-digit prefix that keeps them in flash order:
 
-- `crDroidAndroid-*.zip` — the ROM (flash in recovery)
-- `*.zip.sha256sum`
-- `boot.img`, `vendor_boot.img`, `dtbo.img`, `recovery.img` (when present in the output)
-- `5.15.*-android13-*-KernelSU-Next-AnyKernel3.zip` — newest KernelSU-Next + SUSFS + NoMount + KProfiles kernel from the kernel repo's releases (falls back to the copy in `extras/` if no kernel release exists)
-- `Tapas-VM-tuning-v1.1.zip` — VM tuning Magisk/KernelSU module
-- anything else placed in `extras/`
+- `01-crDroidAndroid-*.zip` — the ROM (flash in recovery)
+- `02-crDroidAndroid-*.zip.sha256sum`
+- `03-boot.img`, `04-vendor_boot.img`, `05-dtbo.img`, `06-recovery.img` (when present in the output)
+- `07-5.15.*-android13-*-KernelSU-Next-AnyKernel3.zip` — newest KernelSU-Next + SUSFS + NoMount + KProfiles kernel from the kernel repo's releases (falls back to the copy in `extras/` if no kernel release exists)
+- `08-Tapas-VM-tuning-v1.1.zip` — VM tuning Magisk/KernelSU module
+- anything else placed in `extras/` (next numbers)
+
+The numbers shift if an image is missing; the fixed order is ROM → checksum → images → kernel → extras. The assets are created one by one in this order.
 
 The `ci-out-state` release (saved `out/` between chained runs) is deleted once the ROM is published.
 

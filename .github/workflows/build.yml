@@ -254,9 +254,31 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           zip=$(ls -t crDroidAndroid-*.zip lineage-*.zip 2>/dev/null | head -1)
-          sha256sum "$zip" > "$zip.sha256sum"
-          files=("$zip" "$zip.sha256sum")
-          for img in boot.img vendor_boot.img dtbo.img recovery.img; do [ -f "$img" ] && files+=("$img"); done
+          ver=$(printf '%s' "$zip" | grep -oE 'v[0-9][0-9.]*' | head -1)
+          tag="${DEVICE}-$(date +%Y%m%d)-${{ github.run_number }}"
+          # GitHub lists release assets alphabetically (case-insensitive), so
+          # every asset gets a numeric prefix to keep them in flash order:
+          # ROM, checksum, boot images, kernel, extras.
+          stage=$(mktemp -d)
+          trap 'rm -rf "$stage"' EXIT
+          assets=()
+          idx=1
+          zip_name=$(basename "$zip")
+          rom_name="$(printf '%02d' "$idx")-$zip_name"
+          mv "$zip" "$rom_name"
+          assets+=("$rom_name")
+          idx=$((idx + 1))
+          sha_name="$(printf '%02d' "$idx")-$zip_name.sha256sum"
+          sha256sum "$rom_name" | sed "s|  .*|  $rom_name|" > "$sha_name"
+          assets+=("$sha_name")
+          idx=$((idx + 1))
+          for img in boot.img vendor_boot.img dtbo.img recovery.img; do
+            [ -f "$img" ] || continue
+            img_name="$(printf '%02d' "$idx")-$img"
+            mv "$img" "$img_name"
+            assets+=("$img_name")
+            idx=$((idx + 1))
+          done
           # The newest Tapas 5.15 kernel release from the kernel repo, so a kernel
           # built there shows up here without copying it into extras/. Falls back
           # to the copy checked in under extras/ when there is no such release.
@@ -275,7 +297,10 @@ jobs:
           if [ -n "$kernel_url" ]; then
             kernel_asset=${kernel_url##*/}
             if curl -fsSL --retry 3 --retry-delay 5 -o "$dl/$kernel_asset" "$kernel_url"; then
-              files+=("$dl/$kernel_asset")
+              kernel_name="$(printf '%02d' "$idx")-$kernel_asset"
+              mv "$dl/$kernel_asset" "$dl/$kernel_name"
+              assets+=("$dl/$kernel_name")
+              idx=$((idx + 1))
               echo "Kernel: $kernel_asset from $kernel_repo release $kernel_tag"
             else
               kernel_asset=
@@ -291,15 +316,27 @@ jobs:
             if [ -n "$kernel_asset" ]; then
               case "$f" in *-AnyKernel3.zip) continue;; esac
             fi
-            files+=("$f")
+            extra_name="$(printf '%02d' "$idx")-$(basename "$f")"
+            cp "$f" "$stage/$extra_name"
+            assets+=("$stage/$extra_name")
+            idx=$((idx + 1))
           done
           kernel_note=
           [ -n "$kernel_asset" ] && kernel_note=" Kernel from $kernel_repo $kernel_tag: $kernel_asset."
-          ver=$(printf '%s' "$zip" | grep -oE 'v[0-9][0-9.]*' | head -1)
-          tag="${DEVICE}-$(date +%Y%m%d)-${{ github.run_number }}"
-          gh release create "$tag" "${files[@]}" -R "$GITHUB_REPOSITORY" \
+          gh release create "$tag" -R "$GITHUB_REPOSITORY" \
             --title "crDroid $ver $DEVICE $(date +%Y-%m-%d)" \
             --notes "Built by run ${{ github.run_id }} from the crDroid 17.0 manifest at ${MANIFEST_REF} (stock port kernel, no MIUI Camera; KProfiles app included in system_ext). Attached: the Tapas 5.15 kernel with KernelSU-Next + SUSFS + NoMount + Kprofiles (flash after the ROM if you want root), and the Tapas VM tuning module.${kernel_note} KProfiles mode switching needs that kernel: flash it, then Settings > Battery > KProfiles. Dirty flash: adb sideload the ROM zip in recovery; /data is kept."
+          # Upload one at a time: a single multi-file call races and GitHub shows
+          # the assets in upload-completion order, not in this list's order.
+          for asset in "${assets[@]}"; do
+            echo "Uploading $(basename "$asset")"
+            ok=
+            for try in 1 2 3; do
+              if gh release upload "$tag" "$asset" -R "$GITHUB_REPOSITORY"; then ok=1; break; fi
+              sleep 10
+            done
+            [ -n "$ok" ] || { echo "::error::Failed to upload $(basename "$asset")"; exit 1; }
+          done
 
       - name: Drop the saved out/ state
         if: success()
