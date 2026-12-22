@@ -1,9 +1,9 @@
 name: Sync latest kernel into ROM releases
 
-# Keeps the kernel zip attached to published topaz-* ROM releases in step
-# with the newest qqqUmo/GKI_KernelSU_SUSFS release. The kernel repo dispatches
-# `kernel-released` right after publishing rN; the schedule is a fallback in
-# case a dispatch is missed.
+# Keeps the kernel zip attached to the latest published topaz-* ROM release in
+# step with the newest qqqUmo/GKI_KernelSU_SUSFS release. The kernel repo
+# dispatches `kernel-released` right after publishing rN; the schedule is a
+# fallback in case a dispatch is missed.
 on:
   repository_dispatch:
     types: [kernel-released]
@@ -66,34 +66,32 @@ jobs:
           local_sha=$(sha256sum "$work/$kernel_asset" | awk '{print $1}')
           echo "sha256: $local_sha"
 
-          rom_tags=$(gh api "repos/$ROM_REPO/releases?per_page=100" --jq \
-            '.[] | select(.draft == false and .published_at != null and (.tag_name | test("^topaz-"))) | .tag_name')
-          if [ -z "$rom_tags" ]; then
+          rom_tag=$(gh api "repos/$ROM_REPO/releases?per_page=100" --jq \
+            '[.[] | select(.draft == false and .published_at != null and (.tag_name | test("^topaz-")))]
+             | sort_by(.published_at) | last | .tag_name // empty')
+          if [ -z "$rom_tag" ]; then
             echo "::warning::No published topaz-* ROM releases in $ROM_REPO"
             exit 0
           fi
 
           changed=0
-          while IFS= read -r rom_tag; do
-            [ -n "$rom_tag" ] || continue
-            release_json=$(gh api "repos/$ROM_REPO/releases/tags/$rom_tag")
-            existing=$(printf '%s' "$release_json" | jq -r \
-              '.assets[] | select(.name | test("AnyKernel3\\.zip$")) | "\(.id)\t\(.name)\t\(.digest // "")\t\(.size)"')
-            old_prefix=07
-            synced=false
-            if [ -n "$existing" ]; then
-              old_prefix=$(printf '%s\n' "$existing" | head -1 | awk -F'\t' '{print $2}' \
-                | grep -oE '^[0-9]{2}' || echo 07)
-              while IFS=$'\t' read -r aid aname adigest asize; do
-                [ -n "$aid" ] || continue
-                if [ "$adigest" = "sha256:$local_sha" ]; then synced=true; fi
-              done <<< "$existing"
-            fi
-            target_name="${old_prefix}-${kernel_asset}"
-            if [ "$synced" = true ]; then
-              echo "$rom_tag: kernel zip already up to date"
-              continue
-            fi
+          release_json=$(gh api "repos/$ROM_REPO/releases/tags/$rom_tag")
+          existing=$(printf '%s' "$release_json" | jq -r \
+            '.assets[] | select(.name | test("AnyKernel3\\.zip$")) | "\(.id)\t\(.name)\t\(.digest // "")\t\(.size)"')
+          old_prefix=07
+          synced=false
+          if [ -n "$existing" ]; then
+            old_prefix=$(printf '%s\n' "$existing" | head -1 | awk -F'\t' '{print $2}' \
+              | grep -oE '^[0-9]{2}' || echo 07)
+            while IFS=$'\t' read -r aid aname adigest asize; do
+              [ -n "$aid" ] || continue
+              if [ "$adigest" = "sha256:$local_sha" ]; then synced=true; fi
+            done <<< "$existing"
+          fi
+          target_name="${old_prefix}-${kernel_asset}"
+          if [ "$synced" = true ]; then
+            echo "$rom_tag: kernel zip already up to date"
+          else
             while IFS=$'\t' read -r aid aname adigest asize; do
               [ -n "$aid" ] || continue
               echo "$rom_tag: removing old kernel asset $aname (id $aid)"
@@ -108,13 +106,14 @@ jobs:
               echo "::error::$rom_tag is missing $target_name after upload"
               exit 1
             fi
-            changed=$((changed + 1))
+            changed=1
             echo "$rom_tag: kernel now $target_name"
-          done <<< "$rom_tags"
+          fi
 
           {
             echo "### Kernel sync"
+            echo "- ROM release: \`$rom_tag\` (latest published)"
             echo "- Kernel release: \`$KERNEL_REPO $kernel_tag\`"
             echo "- Asset: \`$kernel_asset\` (sha256 \`$local_sha\`)"
-            echo "- ROM releases updated: $changed"
+            echo "- Updated: $changed"
           } >> "$GITHUB_STEP_SUMMARY"
