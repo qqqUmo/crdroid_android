@@ -1,0 +1,120 @@
+name: Sync latest kernel into ROM releases
+
+# Keeps the kernel zip attached to published topaz-* ROM releases in step
+# with the newest qqqUmo/GKI_KernelSU_SUSFS release. The kernel repo dispatches
+# `kernel-released` right after publishing rN; the schedule is a fallback in
+# case a dispatch is missed.
+on:
+  repository_dispatch:
+    types: [kernel-released]
+  workflow_dispatch:
+    inputs:
+      kernel_release:
+        description: 'Kernel release tag (empty = newest published release with a matching 5.15/android13 KernelSU-Next AnyKernel3 zip)'
+        default: ''
+  schedule:
+    - cron: '0 */6 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-kernel
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.ROM_SYNC_TOKEN || github.token }}
+      ROM_REPO: qqqUmo/crdroid_android
+      KERNEL_REPO: qqqUmo/GKI_KernelSU_SUSFS
+      REQUESTED_TAG: ${{ github.event.client_payload.kernel_release || inputs.kernel_release }}
+    steps:
+      - name: Sync kernel zip into published ROM releases
+        run: |
+          set -euo pipefail
+          asset_re='^5\.15\.[0-9]+-android13-.*-KernelSU-Next-AnyKernel3\.zip$'
+
+          if [ -n "${REQUESTED_TAG:-}" ]; then
+            rel=$(gh api "repos/$KERNEL_REPO/releases/tags/$REQUESTED_TAG" \
+              | jq -r --arg re "$asset_re" \
+                '. as $r | .assets[] | select(.name | test($re)) | "\($r.tag_name)\t\(.name)"' \
+              | head -1 || true)
+            if [ -z "$rel" ]; then
+              echo "::error::Kernel release $REQUESTED_TAG has no asset matching $asset_re"
+              exit 1
+            fi
+          else
+            rel=$(gh api "repos/$KERNEL_REPO/releases?per_page=50" \
+              | jq -r --arg re "$asset_re" \
+                '.[] | select(.draft == false and .published_at != null and .tag_name != "nightly")
+                 | . as $r | .assets[] | select(.name | test($re)) | "\($r.tag_name)\t\(.name)"' \
+              | head -1 || true)
+            if [ -z "$rel" ]; then
+              echo "::warning::No published $KERNEL_REPO release has a matching kernel zip; nothing to sync"
+              exit 0
+            fi
+          fi
+          kernel_tag=${rel%%$'\t'*}
+          kernel_asset=${rel#*$'\t'}
+          echo "Kernel: $kernel_asset from $KERNEL_REPO $kernel_tag"
+
+          work=$(mktemp -d)
+          trap 'rm -rf "$work"' EXIT
+          gh release download "$kernel_tag" -R "$KERNEL_REPO" --pattern "$kernel_asset" --dir "$work" --clobber
+          local_sha=$(sha256sum "$work/$kernel_asset" | awk '{print $1}')
+          echo "sha256: $local_sha"
+
+          rom_tags=$(gh api "repos/$ROM_REPO/releases?per_page=100" --jq \
+            '.[] | select(.draft == false and .published_at != null and (.tag_name | test("^topaz-"))) | .tag_name')
+          if [ -z "$rom_tags" ]; then
+            echo "::warning::No published topaz-* ROM releases in $ROM_REPO"
+            exit 0
+          fi
+
+          changed=0
+          while IFS= read -r rom_tag; do
+            [ -n "$rom_tag" ] || continue
+            release_json=$(gh api "repos/$ROM_REPO/releases/tags/$rom_tag")
+            existing=$(printf '%s' "$release_json" | jq -r \
+              '.assets[] | select(.name | test("AnyKernel3\\.zip$")) | "\(.id)\t\(.name)\t\(.digest // "")\t\(.size)"')
+            old_prefix=07
+            synced=false
+            if [ -n "$existing" ]; then
+              old_prefix=$(printf '%s\n' "$existing" | head -1 | awk -F'\t' '{print $2}' \
+                | grep -oE '^[0-9]{2}' || echo 07)
+              while IFS=$'\t' read -r aid aname adigest asize; do
+                [ -n "$aid" ] || continue
+                if [ "$adigest" = "sha256:$local_sha" ]; then synced=true; fi
+              done <<< "$existing"
+            fi
+            target_name="${old_prefix}-${kernel_asset}"
+            if [ "$synced" = true ]; then
+              echo "$rom_tag: kernel zip already up to date"
+              continue
+            fi
+            while IFS=$'\t' read -r aid aname adigest asize; do
+              [ -n "$aid" ] || continue
+              echo "$rom_tag: removing old kernel asset $aname (id $aid)"
+              gh api -X DELETE "repos/$ROM_REPO/releases/assets/$aid"
+            done <<< "$existing"
+            cp "$work/$kernel_asset" "$work/$target_name"
+            echo "$rom_tag: uploading $target_name"
+            gh release upload "$rom_tag" "$work/$target_name" -R "$ROM_REPO" --clobber
+            rm -f "$work/$target_name"
+            if ! gh api "repos/$ROM_REPO/releases/tags/$rom_tag" --jq '.assets[].name' \
+              | grep -Fxq "$target_name"; then
+              echo "::error::$rom_tag is missing $target_name after upload"
+              exit 1
+            fi
+            changed=$((changed + 1))
+            echo "$rom_tag: kernel now $target_name"
+          done <<< "$rom_tags"
+
+          {
+            echo "### Kernel sync"
+            echo "- Kernel release: \`$KERNEL_REPO $kernel_tag\`"
+            echo "- Asset: \`$kernel_asset\` (sha256 \`$local_sha\`)"
+            echo "- ROM releases updated: $changed"
+          } >> "$GITHUB_STEP_SUMMARY"
