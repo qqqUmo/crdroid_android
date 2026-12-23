@@ -16,11 +16,14 @@ Personal fork of [crdroidandroid/android](https://github.com/crdroidandroid/andr
 
 | Input | Meaning | Default |
 | --- | --- | --- |
-| variant | Build variant | `userdebug` |
+| variant | Build variant | `user` |
 | target | make target | `bacon` |
 | manifest_ref | crDroid manifest ref (empty = latest 17.0 branch tip) | empty |
 | wait_for_fix | On failure keep the tree and wait for a pushed fix instead of exiting | `true` |
 | chain_left | Runs to start one after another while the build keeps stopping at the time budget | `12` |
+| publish | Create a GitHub release; `false` uploads the ROM as a workflow artifact instead (test build) | `true` |
+
+The workflow also runs automatically on the 1st and 15th of each month (02:00 UTC) with the same defaults.
 
 3. **Run workflow.** One run fits ~5.5 h of building; if the build is not finished it saves `out/` to the `ci-out-state` release and starts the next run to continue. The build usually takes a few chained runs. It stops chaining on a real build error, a full disk, or too little progress.
 
@@ -35,7 +38,7 @@ When the build finishes, the **Publish ROM to a release** step creates release `
 
 The numbers shift if an image is missing; the fixed order is ROM → checksum → images → kernel → extras. The assets are created one by one in this order.
 
-The `ci-out-state` release (saved `out/` between chained runs) is deleted once the ROM is published.
+The `ci-out-state` release (saved `out/` between chained runs) is deleted once the build succeeds.
 
 ---
 
@@ -44,7 +47,10 @@ The `ci-out-state` release (saved `out/` between chained runs) is deleted once t
 `local_manifests.xml` pins the device-specific projects (Sype0 topaz device/vendor/sepolicy trees, sm6225 CAF hardware, Dolby, KProfiles app, …), and `ci/remove_unneeded.xml` drops trees that are not needed. `ci/` also holds the scripts used by the workflow (`sync.sh`, `build.sh`, `state.sh`, `live.sh`):
 
 - `sync.sh` — initial sync, pinned to the saved `out/` state when one exists
-- `build.sh` — preparation (toolchain pruning, compressed `out/`, swap/memory limits, KProfiles device.mk + sepolicy patch), the build loop, status publishing to the `ci-status` branch
+- `build.sh` — preparation (toolchain pruning, compressed `out/`, swap/memory limits, KProfiles device.mk + sepolicy patch, `ci/remove_packages.txt` debloat, `ci/default_settings.xml` defaults, `ci/patches/*.patch`), the build loop, status publishing to the `ci-status` branch
+- `remove_packages.txt` — module names dropped from the product package lists (comments show optional crDroid/Lineage apps)
+- `default_settings.xml` — initial SettingsProvider defaults merged into the device RRO overlay (applies on a fresh data install)
+- `patches/` — local `*.patch` files applied on top of the synced tree; a patch that no longer applies fails preparation early
 - `state.sh` — save/restore of `out/`
 - `live.sh` — live progress log on the `ci-live` branch
 

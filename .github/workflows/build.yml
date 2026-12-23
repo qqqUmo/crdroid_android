@@ -4,10 +4,10 @@ on:
   workflow_dispatch:
     inputs:
       variant:
-        description: Build variant
+        description: Build variant (user is the daily/default release build)
         type: choice
-        options: [userdebug, user, eng]
-        default: userdebug
+        options: [user, userdebug, eng]
+        default: user
       target:
         description: make target
         default: bacon
@@ -22,6 +22,14 @@ on:
         description: Runs to start one after another while the build keeps stopping at the time budget (0 = this run only)
         type: number
         default: 12
+      publish:
+        description: Publish the ROM to a GitHub release (false = test build, uploaded as a workflow artifact instead)
+        type: boolean
+        default: true
+  # Twice a month, from the default branch, with the same defaults as a manual
+  # dispatch (variant user, publish true, chaining enabled).
+  schedule:
+    - cron: '0 2 1,15 * *'
 
 permissions:
   contents: write
@@ -194,7 +202,9 @@ jobs:
             echo "::warning::Could not put the build in a memory cgroup, the runner may get starved"
           fi
           rc=0
-          VARIANT="${{ inputs.variant }}" TARGET="${{ inputs.target }}" WAIT_FOR_FIX="${{ inputs.wait_for_fix }}" \
+          VARIANT="${{ inputs.variant || 'user' }}" \
+          TARGET="${{ inputs.target || 'bacon' }}" \
+          WAIT_FOR_FIX="${{ github.event_name != 'workflow_dispatch' && 'true' || inputs.wait_for_fix }}" \
             MANIFESTS_DIR="$GITHUB_WORKSPACE/manifests" /build/ci-build.sh || rc=$?
           df -h /build; free -h
           echo "rc=$rc" >> "$GITHUB_OUTPUT"
@@ -229,7 +239,7 @@ jobs:
           CHAIN_LEFT: ${{ inputs.chain_left }}
         run: |
           echo "rc=$RC state=$STATE ninja=${NINJA_MIN}m last progress: $PROGRESS chain_left=$CHAIN_LEFT"
-          chain=${CHAIN_LEFT%.*}; chain=${chain:-0}
+          chain=${CHAIN_LEFT%.*}; chain=${chain:-12}
           why=
           [ "$DISK_STOP" = true ] && why="the disk filled up; the next run would stop at the same point"
           [ -z "$why" ] && case $RC in 124|130) ;; *) why="the build failed (rc $RC), it was not a time-budget stop" ;; esac
@@ -242,16 +252,20 @@ jobs:
           fi
           next=$((chain - 1))
           gh workflow run build.yml -R "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" \
-            -f variant="${{ inputs.variant }}" -f target="${{ inputs.target }}" \
-            -f wait_for_fix="${{ inputs.wait_for_fix }}" -f chain_left="$next" \
-            -f manifest_ref="${{ inputs.manifest_ref }}"
+            -f variant="${{ inputs.variant || 'user' }}" \
+            -f target="${{ inputs.target || 'bacon' }}" \
+            -f wait_for_fix="${{ github.event_name != 'workflow_dispatch' && 'true' || inputs.wait_for_fix }}" \
+            -f chain_left="$next" \
+            -f manifest_ref="${{ inputs.manifest_ref }}" \
+            -f publish="${{ github.event_name != 'workflow_dispatch' && 'true' || inputs.publish }}"
           echo "::notice::Started the next run (chain_left=$next); it waits for this one to finish."
 
       - name: Publish ROM to a release
-        if: success()
+        if: success() && (github.event_name != 'workflow_dispatch' || inputs.publish == true || inputs.publish == 'true')
         working-directory: /build/src/out/target/product/${{ env.DEVICE }}
         env:
           GH_TOKEN: ${{ github.token }}
+          VARIANT: ${{ inputs.variant || 'user' }}
         run: |
           zip=$(ls -t crDroidAndroid-*.zip lineage-*.zip 2>/dev/null | head -1)
           ver=$(printf '%s' "$zip" | grep -oE 'v[0-9][0-9.]*' | head -1)
@@ -325,7 +339,7 @@ jobs:
           [ -n "$kernel_asset" ] && kernel_note=" Kernel from $kernel_repo $kernel_tag: $kernel_asset."
           gh release create "$tag" -R "$GITHUB_REPOSITORY" \
             --title "crDroid $ver $DEVICE $(date +%Y-%m-%d)" \
-            --notes "Built by run ${{ github.run_id }} from the crDroid 17.0 manifest at ${MANIFEST_REF} (stock port kernel, no MIUI Camera; KProfiles app included in system_ext). Attached: the Tapas 5.15 kernel with KernelSU-Next + SUSFS + NoMount + Kprofiles (flash after the ROM if you want root), and the Tapas VM tuning module.${kernel_note} KProfiles mode switching needs that kernel: flash it, then Settings > Battery > KProfiles. Dirty flash: adb sideload the ROM zip in recovery; /data is kept."
+            --notes "Built by run ${{ github.run_id }} from the crDroid 17.0 manifest at ${MANIFEST_REF} (${VARIANT} build; stock port kernel, no MIUI Camera; KProfiles app included in system_ext). Attached: the Tapas 5.15 kernel with KernelSU-Next + SUSFS + NoMount + Kprofiles (flash after the ROM if you want root), and the Tapas VM tuning module.${kernel_note} KProfiles mode switching needs that kernel: flash it, then Settings > Battery > KProfiles. Dirty flash: adb sideload the ROM zip in recovery; /data is kept."
           # Upload one at a time: a single multi-file call races and GitHub shows
           # the assets in upload-completion order, not in this list's order.
           for asset in "${assets[@]}"; do
@@ -337,6 +351,22 @@ jobs:
             done
             [ -n "$ok" ] || { echo "::error::Failed to upload $(basename "$asset")"; exit 1; }
           done
+
+      - name: Upload test build artifacts
+        if: success() && github.event_name == 'workflow_dispatch' && (inputs.publish == false || inputs.publish == 'false')
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-rom-${{ github.run_number }}
+          retention-days: 14
+          compression-level: 0
+          if-no-files-found: error
+          path: |
+            /build/src/out/target/product/${{ env.DEVICE }}/crDroidAndroid-*.zip
+            /build/src/out/target/product/${{ env.DEVICE }}/lineage-*.zip
+            /build/src/out/target/product/${{ env.DEVICE }}/boot.img
+            /build/src/out/target/product/${{ env.DEVICE }}/vendor_boot.img
+            /build/src/out/target/product/${{ env.DEVICE }}/dtbo.img
+            /build/src/out/target/product/${{ env.DEVICE }}/recovery.img
 
       - name: Drop the saved out/ state
         if: success()

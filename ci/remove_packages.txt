@@ -1,0 +1,25 @@
+# Packages removed from the ROM by ci/build.sh (apply_rom_tweaks).
+# One module name per line; '#' starts a comment.
+# The listed modules are deleted from PRODUCT_PACKAGES assignments in the
+# product makefiles under build/make/target/product, vendor/lineage/config,
+# device/xiaomi/topaz, vendor/xiaomi/topaz and hardware/dolby.
+#
+# Defaults: AOSP extras with little use on a phone.
+BasicDreams
+HTMLViewer
+PrintRecommendationService
+PrintSpooler
+#
+# Optional removals - uncomment what you do not use:
+# BookmarkProvider
+# ExactCalculator
+# Jelly
+# Seedvault
+# Profiles
+# OmniJaws
+# OmniStyle
+# MatLog
+# AudioFX
+# Etar
+# Twelve
+# Recorder

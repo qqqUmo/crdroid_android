@@ -280,6 +280,180 @@ EOF
     fi
 }
 
+# Local fixes kept in ci/patches/*.patch, applied on top of the synced tree.
+# ci/sync.sh removes each project's .git, so git apply is used from the tree
+# root (it works without a repository). A patch that was already applied is
+# skipped; one that no longer applies stops preparation instead of building
+# something unexpected.
+apply_rom_patches() {
+    local dir="$MANIFESTS_DIR/ci/patches" p
+    [ -d "$dir" ] || return 0
+    for p in "$dir"/*.patch; do
+        [ -f "$p" ] || continue
+        if git apply --reverse --check "$p" > /dev/null 2>&1; then
+            echo "[=] Patch already applied: $(basename "$p")"
+        elif git apply --check "$p" > /dev/null 2>&1; then
+            git apply "$p" || { echo "::error::Failed to apply patch $(basename "$p")"; return 1; }
+            echo "[+] Applied patch: $(basename "$p")"
+        else
+            echo "::error::Patch $(basename "$p") does not apply to the synced tree; refresh it in ci/patches/"
+            git apply --check "$p" 2>&1 | sed 's/^/  /' || true
+            return 1
+        fi
+    done
+    return 0
+}
+
+# Light build-time customizations, rewritten on every attempt so a re-sync
+# cannot drop them:
+#   ci/remove_packages.txt -> listed modules are dropped from PRODUCT_PACKAGES
+#                             assignments in the product makefiles that add them
+#   ci/default_settings.xml -> managed resources in the SettingsProvider RRO
+#                              overlay (initial values for a fresh data install)
+apply_rom_tweaks() {
+    local dev=device/xiaomi/topaz
+    local list="$MANIFESTS_DIR/ci/remove_packages.txt"
+    local settings="$MANIFESTS_DIR/ci/default_settings.xml"
+    if [ -f "$list" ]; then
+        python3 - "$list" <<'PY' || return 1
+import pathlib, re, sys
+list_path = sys.argv[1]
+pkgs = []
+for raw in open(list_path, encoding="utf-8"):
+    line = raw.split("#", 1)[0].strip()
+    if not line:
+        continue
+    if not re.fullmatch(r"[A-Za-z0-9_.+-]+", line):
+        sys.exit("invalid package name in %s: %r" % (list_path, line))
+    if line not in pkgs:
+        pkgs.append(line)
+remove = set(pkgs)
+# Product config files in this tree that can add modules to the image.
+roots = [
+    "build/make/target/product",
+    "vendor/lineage/config",
+    "vendor/crdroid/config",
+    "device/xiaomi/topaz",
+    "vendor/xiaomi/topaz",
+    "hardware/dolby",
+    "vendor/bcr",
+]
+assign = re.compile(r"^([ \t]*)(PRODUCT_PACKAGES[A-Za-z0-9_]*)[ \t]*(\+=|:=|\?=|=)(.*)$")
+def strip_comment(s):
+    return s.split("#", 1)[0]
+changed = []
+for root in roots:
+    base = pathlib.Path(root)
+    if not base.is_dir():
+        continue
+    for mk in sorted(base.rglob("*.mk")):
+        lines = mk.read_text(encoding="utf-8").splitlines(True)
+        out = []
+        i = 0
+        file_edited = False
+        while i < len(lines):
+            m = assign.match(lines[i].rstrip("\r\n"))
+            if not m:
+                out.append(lines[i])
+                i += 1
+                continue
+            start = i
+            indent, var, op, rest = m.groups()
+            rhs = rest
+            block = []
+            cont = rhs.rstrip().endswith("\\")
+            if cont:
+                rhs = rhs.rstrip()[:-1]
+            block.append(rhs)
+            i += 1
+            while cont and i < len(lines):
+                raw = lines[i].rstrip("\r\n")
+                cont = raw.rstrip().endswith("\\")
+                if cont:
+                    raw = raw.rstrip()[:-1]
+                block.append(raw)
+                i += 1
+            raw_lines = lines[start:i]
+            tokens = []
+            block_changed = False
+            for part in block:
+                for tok in strip_comment(part).split():
+                    if tok in remove:
+                        block_changed = True
+                    else:
+                        tokens.append(tok)
+            if not block_changed:
+                out.extend(raw_lines)
+                continue
+            file_edited = True
+            if not tokens:
+                if op != "+=":
+                    out.append("%s%s %s\n" % (indent, var, op))
+                continue
+            if len(tokens) == 1:
+                out.append("%s%s %s %s\n" % (indent, var, op, tokens[0]))
+            else:
+                out.append("%s%s %s \\\n" % (indent, var, op))
+                for j, tok in enumerate(tokens):
+                    out.append("    %s%s\n" % (tok, " \\" if j < len(tokens) - 1 else ""))
+        if file_edited:
+            mk.write_text("".join(out), encoding="utf-8")
+            changed.append(str(mk))
+print("[+] ROM debloat: %s%s" % (
+    " ".join(pkgs) if pkgs else "none",
+    (" (%d file(s))" % len(changed)) if changed else ""))
+PY
+    else
+        echo "::warning::ci/remove_packages.txt missing, skipping debloat"
+    fi
+    if [ -f "$settings" ]; then
+        local target="$dev/overlay/SettingsProviderTopaz/res/values/defaults.xml"
+        if [ -f "$target" ]; then
+            python3 - "$target" "$settings" <<'PY' || return 1
+import re, sys, xml.etree.ElementTree as ET
+target_path, snippet_path = sys.argv[1], sys.argv[2]
+snippet = open(snippet_path, encoding="utf-8").read()
+try:
+    root = ET.fromstring(snippet)
+except ET.ParseError as exc:
+    sys.exit("ci/default_settings.xml is not valid XML: %s" % exc)
+if root.tag != "resources":
+    sys.exit("ci/default_settings.xml: root element must be <resources>")
+entries = []
+for child in root:
+    name = child.get("name")
+    if not name or not re.fullmatch(r"[A-Za-z0-9_.]+", name):
+        sys.exit("ci/default_settings.xml: entry needs a valid name")
+    entries.append((child.tag, name))
+m = re.search(r"<resources\b[^>]*>(.*?)</resources>\s*$", snippet, flags=re.S)
+inner = m.group(1) if m else ""
+orig = open(target_path, encoding="utf-8").read()
+text = re.sub(r"[ \t]*<!-- BEGIN CI defaults \(ci/default_settings\.xml\) -->.*?<!-- END CI defaults -->\n?", "", orig, flags=re.S)
+for tag, name in entries:
+    pat = r"[ \t]*<%s\b[^>]*\bname=\"%s\"[^>]*(?:/>|>.*?</%s>)[ \t]*\n?" % (re.escape(tag), re.escape(name), re.escape(tag))
+    text = re.sub(pat, "", text, flags=re.S)
+if entries:
+    block = ["    <!-- BEGIN CI defaults (ci/default_settings.xml) -->"]
+    for ln in inner.splitlines():
+        if ln.strip():
+            block.append(ln if ln.startswith("    ") else "    " + ln.strip())
+    block.append("    <!-- END CI defaults -->")
+    text = re.sub(r"\n*[ \t]*</resources>\s*$", "\n" + "\n".join(block) + "\n</resources>\n", text, count=1)
+try:
+    ET.fromstring(text)
+except ET.ParseError as exc:
+    sys.exit("merged %s is not valid XML: %s" % (target_path, exc))
+if text != orig:
+    open(target_path, "w", encoding="utf-8").write(text)
+print("[+] Default settings: %d resource(s)" % len(entries))
+PY
+        else
+            echo "::warning::$target not found, skipping default settings"
+        fi
+    fi
+    return 0
+}
+
 
 exec 3>&1 4>&2
 exec > >(tee -a /build/prep.log) 2>&1
@@ -311,7 +485,9 @@ if [ -n "$missing" ]; then
 fi
 
 echo "cts present: $([ -d cts ] && echo yes || echo no)"
+apply_rom_patches || { echo "::error::Preparation failed: fix ci/patches/ in the manifest repo"; exit 1; }
 apply_kprofiles
+apply_rom_tweaks || { echo "::error::Preparation failed: check ci/remove_packages.txt and ci/default_settings.xml"; exit 1; }
 shim_repo_manifest
 exec 1>&3 2>&4 3>&- 4>&-
 
