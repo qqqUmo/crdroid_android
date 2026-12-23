@@ -1,0 +1,80 @@
+run: https://github.com/qqqUmo/crdroid_android/actions/runs/51206931838  2026-12-23T01:06:23Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       15342        1216          22        1328         641
+Swap:          52223       17615       34608
+NAME       TYPE      SIZE   USED PRIO
+/dev/zram0 partition  12G    12G  100
+/swapfile  file        5G     5G   10
+/swapfile2 file       34G 209.4M   10
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G   91G   55G  63% /
+/dev/loop1      400G  429M  398G   1% /build/src/out
+---- monitor ----
+/dev/root         147719 91953     55750  63% /
+/dev/root         147719 91953     55750  63% /
+== 01:05:04 load=4.93 5.09 3.92
+Mem:           15983       15085        1433           8        1395         898
+Swap:          52223       14850       37373
+/dev/root         147719 92101     55603  63% /
+/dev/root         147719 92101     55603  63% /
+== 01:06:04 load=5.03 5.10 4.00
+Mem:           15983       15301        1233           8        1364         682
+Swap:          52223       16888       35335
+/dev/root         147719 92352     55351  63% /
+/dev/root         147719 92352     55351  63% /
+---- preparation ----
+== preparation, attempt 1 00:55:22
+prebuilts/clang/host/linux-x86/clang-r574158 is not in the synced tree, assuming it is unused
+Pruning prebuilts/clang/host/linux-x86/clang-r547379 (keeping: clang-r574158 clang-r584948 clang-r584948b clang-r596125)
+Pruning prebuilts/clang/host/linux-x86/clang-r563880c (keeping: clang-r574158 clang-r584948 clang-r584948b clang-r596125)
+Pruning prebuilts/rust-toolchain/linux-musl-x86/1.91.1 (default is 1.93.1)
+Pruning prebuilts/rust-toolchain/linux-musl-x86/1.92.0 (default is 1.93.1)
+Pruning prebuilts/rust-toolchain/linux-x86/1.91.1 (default is 1.93.1)
+Pruning prebuilts/rust-toolchain/linux-x86/1.92.0 (default is 1.93.1)
+Normalizing source mtimes
+No saved out/ state
+/dev/root       145G   62G   83G  43% /
+/dev/loop1      400G  5.8M  398G   1% /build/src/out
+cts present: yes
+[+] KProfiles: device.mk + sepolicy patched
+---- build ----
+[ 86% 256/296] compile out/host/linux-x86/bin/go/aidl-soong-rules/pkg/android/soong/aidl.a
+[ 86% 257/296] generate serializers out/host/linux-x86/bin/go/aidl-soong-rules/pkg/android/soong/aidl.a.verify_serializers
+[ 87% 258/296] compile out/host/linux-x86/bin/go/soong-suite-harness/pkg/android/soong/tradefed/suite_harness.a
+[ 87% 259/296] generate serializers out/host/linux-x86/bin/go/soong-suite-harness/pkg/android/soong/tradefed/suite_harness.a.verify_serializers
+[ 87% 260/296] compile out/host/linux-x86/bin/go/soong-csuite/pkg/android/soong/csuite.a
+[ 88% 261/296] generate serializers out/host/linux-x86/bin/go/soong-csuite/pkg/android/soong/csuite.a.verify_serializers
+[ 88% 262/296] compile out/host/linux-x86/bin/go/soong-sh/pkg/android/soong/sh.a
+[ 88% 263/296] generate serializers out/host/linux-x86/bin/go/soong-sh/pkg/android/soong/sh.a.verify_serializers
+[ 89% 264/296] compile out/host/linux-x86/bin/go/soong-systemfeatures/pkg/android/soong/systemfeatures.a
+[ 89% 265/296] generate serializers out/host/linux-x86/bin/go/soong-systemfeatures/pkg/android/soong/systemfeatures.a.verify_serializers
+[ 89% 266/296] compile out/host/linux-x86/bin/go/soong-sysprop/pkg/android/soong/sysprop.a
+[ 90% 267/296] compile out/host/linux-x86/bin/go/soong-soong-api/pkg/android/soong/soong_api.a
+[ 90% 268/296] generate serializers out/host/linux-x86/bin/go/soong-soong-api/pkg/android/soong/soong_api.a.verify_serializers
+[ 90% 269/296] generate serializers out/host/linux-x86/bin/go/soong-sysprop/pkg/android/soong/sysprop.a.verify_serializers
+[ 91% 270/296] compile out/host/linux-x86/bin/go/xsdc-soong-rules/pkg/android/soong/xsdc.a
+[ 91% 271/296] generate serializers out/host/linux-x86/bin/go/xsdc-soong-rules/pkg/android/soong/xsdc.a.verify_serializers
+[ 91% 272/296] compile out/host/linux-x86/bin/go/soong-tradefed-modules/pkg/android/soong/tradefed_modules.a
+[ 92% 273/296] generate serializers out/host/linux-x86/bin/go/soong-tradefed-modules/pkg/android/soong/tradefed_modules.a.verify_serializers
+[ 92% 274/296] compile out/host/linux-x86/bin/go/soong-test_suites/pkg/android/soong/test_suites.a
+[ 92% 275/296] generate serializers out/host/linux-x86/bin/go/soong-test_suites/pkg/android/soong/test_suites.a.verify_serializers
+[ 93% 276/296] compile out/host/linux-x86/bin/go/soong-filesystem/pkg/android/soong/filesystem.a
+[ 93% 277/296] generate serializers out/host/linux-x86/bin/go/soong-filesystem/pkg/android/soong/filesystem.a.verify_serializers
+[ 93% 278/296] compile out/host/linux-x86/bin/go/soong-selinux/pkg/android/soong/selinux.a
+[ 94% 279/296] generate serializers out/host/linux-x86/bin/go/soong-selinux/pkg/android/soong/selinux.a.verify_serializers
+[ 94% 280/296] compile out/host/linux-x86/bin/go/soong-unbundled/pkg/android/soong/unbundled.a
+[ 94% 281/296] generate serializers out/host/linux-x86/bin/go/soong-unbundled/pkg/android/soong/unbundled.a.verify_serializers
+[ 95% 282/296] compile out/host/linux-x86/bin/go/vintf-compatibility-matrix-soong-rules/pkg/android/soong/vintf-compatibility-matrix.a
+[ 95% 283/296] generate serializers out/host/linux-x86/bin/go/vintf-compatibility-matrix-soong-rules/pkg/android/soong/vintf-compatibility-matrix.a.verify_serializers
+[ 95% 284/296] compile out/host/linux-x86/bin/go/soong-fsgen/pkg/android/soong/fsgen.a
+[ 96% 285/296] generate serializers out/host/linux-x86/bin/go/soong-fsgen/pkg/android/soong/fsgen.a.verify_serializers
+[ 96% 286/296] compile out/host/linux-x86/bin/go/soong-apex/pkg/android/soong/apex.a
+[ 96% 287/296] generate serializers out/host/linux-x86/bin/go/soong-apex/pkg/android/soong/apex.a.verify_serializers
+[ 97% 288/296] compile out/host/linux-x86/bin/go/soong-art/pkg/android/soong/art.a
+[ 97% 289/296] generate serializers out/host/linux-x86/bin/go/soong-art/pkg/android/soong/art.a.verify_serializers
+[ 97% 290/296] compile out/host/linux-x86/bin/go/soong-sdk/pkg/android/soong/sdk.a
+[ 98% 291/296] generate serializers out/host/linux-x86/bin/go/soong-sdk/pkg/android/soong/sdk.a.verify_serializers
+[ 98% 292/296] compile out/host/linux-x86/bin/go/soong_build/pkg/soong_build.a
+[ 98% 293/296] generate serializers out/host/linux-x86/bin/go/soong_build/pkg/soong_build.a.verify_serializers
+[ 99% 294/296] link out/host/linux-x86/bin/go/soong_build/pkg/soong_build
+[ 99% 295/296] cp out/host/linux-x86/bin/soong_build
