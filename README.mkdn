@@ -38,6 +38,8 @@ When the build finishes, the **Publish ROM to a release** step creates release `
 
 The numbers shift if an image is missing; the fixed order is ROM → checksum → images → kernel → extras. The assets are created one by one in this order.
 
+Release notes include an automatic upstream changelog: commits from the curated crDroid/Lineage and local (topaz, Dolby, KProfiles, vibrator) projects since the previous `topaz-*` release. The previous release stores its source revisions in a hidden marker in the release body, so the next release uses GitHub's compare API; older releases without the marker (or rewritten histories) fall back to author-date commit search. If GitHub is unavailable the ROM is published without the changelog.
+
 The `ci-out-state` release (saved `out/` between chained runs) is deleted once the build succeeds.
 
 ---
@@ -51,6 +53,7 @@ The `ci-out-state` release (saved `out/` between chained runs) is deleted once t
 - `remove_packages.txt` — module names dropped from the product package lists (comments show optional crDroid/Lineage apps)
 - `default_settings.xml` — initial SettingsProvider defaults merged into the device RRO overlay (applies on a fresh data install)
 - `patches/` — local `*.patch` files applied on top of the synced tree; a patch that no longer applies fails preparation early
+- `changelog.py` — builds the upstream changelog for release notes from `/build/revisions.txt` and the previous `topaz-*` release
 - `state.sh` — save/restore of `out/`
 - `live.sh` — live progress log on the `ci-live` branch
 
