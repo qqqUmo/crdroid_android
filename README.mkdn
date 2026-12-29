@@ -38,6 +38,8 @@ When the build finishes, the **Publish ROM to a release** step creates release `
 
 The numbers shift if an image is missing; the fixed order is ROM → checksum → images → kernel → extras. The assets are created one by one in this order.
 
+With `publish=false` (test build) no release is created and the release-note changelog is skipped: the ROM zip and the images are uploaded as the `test-rom-<run_number>` workflow artifact (14-day retention; extras and the kernel zip are not included), and chained runs keep `publish=false`. Kernel sync keeps updating the latest published `topaz-*` release as usual.
+
 Release notes include an automatic upstream changelog: commits from the curated crDroid/Lineage and local (topaz, Dolby, KProfiles, vibrator) projects since the previous `topaz-*` release. The previous release stores its source revisions in a hidden marker in the release body, so the next release uses GitHub's compare API; older releases without the marker (or rewritten histories) fall back to author-date commit search. If GitHub is unavailable the ROM is published without the changelog.
 
 The `ci-out-state` release (saved `out/` between chained runs) is deleted once the build succeeds.
