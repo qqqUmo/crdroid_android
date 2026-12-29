@@ -2,8 +2,9 @@
 
 Personal fork of [crdroidandroid/android](https://github.com/crdroidandroid/android) that builds **crDroid 17.0** (Android 17, LineageOS 24.0 base) for the Xiaomi Redmi Note 12 4G (tapas) and Redmi Note 12 4G NFC (topaz) in GitHub Actions, using the Sype0 device trees and the Tapas 5.15 GKI kernel.
 
-- Builds are dirty-flashable: flash the ROM zip in recovery (OrangeFox) or `adb sideload`, `/data` is kept.
+- Builds are dirty-flashable: flash the ROM zip in recovery (OrangeFox) or `adb sideload`, `/data` is kept. Coming from stock or another ROM (not a previous crDroid build), format Data in recovery first.
 - Signed with test keys.
+- MIUI Camera is not included (the stock crDroid/Lineage camera app is used); the ROM boots with the stock port kernel.
 - KProfiles app is included in `system_ext` (the driver comes with the kernel below).
 - Kernel with KernelSU-Next + SUSFS + NoMount + KProfiles: [qqqUmo/GKI_KernelSU_SUSFS](https://github.com/qqqUmo/GKI_KernelSU_SUSFS) — its newest `5.15.*-android13-*-KernelSU-Next-AnyKernel3.zip` release asset is attached to every ROM release automatically. Flash it after the ROM if you want root.
 
@@ -26,6 +27,8 @@ Personal fork of [crdroidandroid/android](https://github.com/crdroidandroid/andr
 The workflow also runs automatically on the 1st and 15th of each month (02:00 UTC) with the same defaults.
 
 3. **Run workflow.** One run fits ~5.5 h of building; if the build is not finished it saves `out/` to the `ci-out-state` release and starts the next run to continue. The build usually takes a few chained runs. It stops chaining on a real build error, a full disk, or too little progress.
+
+While a run is building, a live progress log is pushed to the `ci-live` branch (`live.txt`, updated every 3 minutes). If a build attempt fails, the failing log excerpt lands in `ci-status` (`status.txt`), and with `wait_for_fix` the run waits (up to the remaining time budget) for a fix pushed to this repo or to any project in `local_manifests.xml`, re-syncs only the changed projects and retries. The build logs are also kept as the `build-log` artifact of the run.
 
 When the build finishes, the **Publish ROM to a release** step creates release `topaz-YYYYMMDD-<run_number>`. GitHub shows release assets alphabetically, so each file is uploaded with a two-digit prefix that keeps them in flash order:
 
