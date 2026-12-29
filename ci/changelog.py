@@ -14,6 +14,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -201,22 +202,37 @@ def compare_repo(repo, old_sha, new_sha, since):
     return entries, total, full_url, trusted
 
 
+def search_page(params):
+    # Search API has its own tight rate limit (about 30 requests/minute), and
+    # the fallback hits it once per repository. Back off and retry on 403/429.
+    delay = 20
+    for attempt in range(4):
+        try:
+            return api_get(
+                "/search/commits",
+                accept="application/vnd.github.cloak-preview+json",
+                params=params,
+            )
+        except RuntimeError as e:
+            if attempt == 3 or not re.search(r"HTTP (403|429)\b", str(e)):
+                raise
+            warn(f"search rate limited ({e}); retrying in {delay}s")
+            time.sleep(delay)
+            delay = min(delay * 2, 90)
+
+
 def search_repo(repo, since_date):
     entries = []
     seen = set()
     total = 0
     for page in (1, 2):
-        data = api_get(
-            "/search/commits",
-            accept="application/vnd.github.cloak-preview+json",
-            params={
-                "q": f"repo:{repo} author-date:>={since_date}",
-                "sort": "author-date",
-                "order": "desc",
-                "per_page": 100,
-                "page": page,
-            },
-        )
+        data = search_page({
+            "q": f"repo:{repo} author-date:>={since_date}",
+            "sort": "author-date",
+            "order": "desc",
+            "per_page": 100,
+            "page": page,
+        })
         total = int(data.get("total_count") or 0)
         items = data.get("items") or []
         for item in items:
@@ -226,7 +242,7 @@ def search_repo(repo, since_date):
                     entries.append(e)
         if len(items) < 100 or page * 100 >= total:
             break
-    entries.sort(key=lambda e: e["date"] or dt.datetime.min.replace(tzinfo=dt.timezone.utc), reverse=True)
+        time.sleep(1)
     return entries, total
 
 

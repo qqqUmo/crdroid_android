@@ -261,6 +261,7 @@ apply_kprofiles() {
             [ -s "$sepol/public/genfs_contexts" ] || rm -f "$sepol/public/genfs_contexts"
         fi
     fi
+    local changed=0
     if [ ! -f "$sepol/private/kprofiles.te" ]; then
         cat > "$sepol/private/kprofiles.te" <<'EOF'
 # KProfiles driver nodes (/sys/kernel/kprofiles, module parameter auto_kp)
@@ -272,10 +273,22 @@ allow system_app sysfs_kprofiles:file rw_file_perms;
 # init.kprofiles.rc chowns both nodes to system
 allow init sysfs_kprofiles:file { setattr };
 EOF
-        cat > "$sepol/private/genfs_contexts" <<'EOF'
-genfscon sysfs /module/kprofiles/parameters/auto_kp u:object_r:sysfs_kprofiles:s0
-genfscon sysfs /kernel/kprofiles/kp_mode u:object_r:sysfs_kprofiles:s0
-EOF
+        changed=1
+    fi
+    # Append only the missing KProfiles labels: Sype0 may add its own entries to
+    # private/genfs_contexts later, and it must not be overwritten.
+    local line
+    for line in \
+        'genfscon sysfs /module/kprofiles/parameters/auto_kp u:object_r:sysfs_kprofiles:s0' \
+        'genfscon sysfs /kernel/kprofiles/kp_mode u:object_r:sysfs_kprofiles:s0'; do
+        grep -qxF "$line" "$sepol/private/genfs_contexts" 2>/dev/null && continue
+        if [ -s "$sepol/private/genfs_contexts" ] && [ -n "$(tail -c 1 "$sepol/private/genfs_contexts")" ]; then
+            echo >> "$sepol/private/genfs_contexts"
+        fi
+        echo "$line" >> "$sepol/private/genfs_contexts"
+        changed=1
+    done
+    if [ "$changed" = 1 ]; then
         echo "[+] KProfiles: device.mk + sepolicy patched"
     fi
 }

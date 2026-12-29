@@ -32,7 +32,7 @@ When the build finishes, the **Publish ROM to a release** step creates release `
 - `01-crDroidAndroid-*.zip` — the ROM (flash in recovery)
 - `02-crDroidAndroid-*.zip.sha256sum`
 - `03-boot.img`, `04-vendor_boot.img`, `05-dtbo.img`, `06-recovery.img` (when present in the output)
-- `07-5.15.*-android13-*-KernelSU-Next-AnyKernel3.zip` — newest KernelSU-Next + SUSFS + NoMount + KProfiles kernel from the kernel repo's releases (falls back to the copy in `extras/` if no kernel release exists)
+- `07-5.15.*-android13-*-KernelSU-Next-AnyKernel3.zip` — newest KernelSU-Next + SUSFS + NoMount + KProfiles kernel from the kernel repo's releases (omitted with a warning if none exists)
 - `08-Tapas-VM-tuning-v1.1.zip` — VM tuning Magisk/KernelSU module
 - anything else placed in `extras/` (next numbers)
 

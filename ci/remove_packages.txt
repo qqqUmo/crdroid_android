@@ -2,7 +2,8 @@
 # One module name per line; '#' starts a comment.
 # The listed modules are deleted from PRODUCT_PACKAGES assignments in the
 # product makefiles under build/make/target/product, vendor/lineage/config,
-# device/xiaomi/topaz, vendor/xiaomi/topaz and hardware/dolby.
+# vendor/crdroid/config, device/xiaomi/topaz, vendor/xiaomi/topaz, hardware/dolby
+# and vendor/bcr.
 #
 # Defaults: AOSP extras with little use on a phone.
 BasicDreams

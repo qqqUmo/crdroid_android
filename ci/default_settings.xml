@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
     Default settings merged into the device SettingsProvider RRO overlay
-    (SettingsProviderResTopaz) by ci/build.sh.
+    (SettingsProviderTopaz) by ci/build.sh.
     These are initial values only: a dirty flash keeps existing settings and a
     factory reset / first boot picks them up.
 -->
