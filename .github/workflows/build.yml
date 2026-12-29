@@ -147,7 +147,9 @@ jobs:
         run: |
           mkdir -p src && cd src
           ref="${{ inputs.manifest_ref }}"
-          ref="${ref:-$LOS_BRANCH}"
+          ref="${ref//[[:space:]]/}"
+          # The dispatch form's empty default can arrive as the literal word "empty"
+          case "${ref,,}" in ''|empty|none|null) ref="$LOS_BRANCH" ;; esac
           echo "Manifest ref: $ref"
           echo "MANIFEST_REF=$ref" >> "$GITHUB_ENV"
           repo init -u https://github.com/crdroidandroid/android.git -b "$ref" \

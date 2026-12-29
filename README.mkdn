@@ -18,7 +18,7 @@ Personal fork of [crdroidandroid/android](https://github.com/crdroidandroid/andr
 | --- | --- | --- |
 | variant | Build variant | `user` |
 | target | make target | `bacon` |
-| manifest_ref | crDroid manifest ref (empty = latest 17.0 branch tip) | empty |
+| manifest_ref | crDroid manifest ref (empty, or `empty`/`none`/`null`, = latest 17.0 branch tip) | empty |
 | wait_for_fix | On failure keep the tree and wait for a pushed fix instead of exiting | `true` |
 | chain_left | Runs to start one after another while the build keeps stopping at the time budget | `12` |
 | publish | Create a GitHub release; `false` uploads the ROM as a workflow artifact instead (test build) | `true` |
@@ -41,6 +41,8 @@ The numbers shift if an image is missing; the fixed order is ROM → checksum �
 Release notes include an automatic upstream changelog: commits from the curated crDroid/Lineage and local (topaz, Dolby, KProfiles, vibrator) projects since the previous `topaz-*` release. The previous release stores its source revisions in a hidden marker in the release body, so the next release uses GitHub's compare API; older releases without the marker (or rewritten histories) fall back to author-date commit search. If GitHub is unavailable the ROM is published without the changelog.
 
 The `ci-out-state` release (saved `out/` between chained runs) is deleted once the build succeeds.
+
+Kernel sync has no schedule. When a new kernel release is published in the kernel repo, its `sync-rom-kernel` job dispatches `kernel-released`, and the **Sync latest kernel into ROM releases** workflow replaces the kernel zip in the latest published `topaz-*` release right away. The same workflow can be run manually (Actions → Sync latest kernel into ROM releases, optionally with a kernel release tag); it only ever updates the newest published `topaz-*` release.
 
 ---
 

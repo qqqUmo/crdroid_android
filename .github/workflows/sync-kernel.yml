@@ -2,8 +2,8 @@ name: Sync latest kernel into ROM releases
 
 # Keeps the kernel zip attached to the latest published topaz-* ROM release in
 # step with the newest qqqUmo/GKI_KernelSU_SUSFS release. The kernel repo
-# dispatches `kernel-released` right after publishing rN; the schedule is a
-# fallback in case a dispatch is missed.
+# dispatches `kernel-released` right after publishing rN, which runs this
+# workflow immediately; it can also be started by hand.
 on:
   repository_dispatch:
     types: [kernel-released]
@@ -12,8 +12,6 @@ on:
       kernel_release:
         description: 'Kernel release tag (empty = newest published release with a matching 5.15/android13 KernelSU-Next AnyKernel3 zip)'
         default: ''
-  schedule:
-    - cron: '0 */6 * * *'
 
 permissions:
   contents: write
