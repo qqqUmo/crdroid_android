@@ -535,10 +535,31 @@ while :; do
         /build/ci-state.sh restore_bulk || exit 3
         # A resumed out/ should leave little to do; show why ninja disagrees.
         ls -l --time-style=full-iso out/.ninja_log out/.ninja_deps 2>&1
+        ls -l --time-style=full-iso out/soong/api_levels.json out/soong/framework.aidl \
+            out/soong/ndk/sysroot/usr/include/android/api-level.h 2>&1 || true
         ninja_bin=prebuilts/build-tools/linux-x86/bin/ninja
         combined=$(ls out/combined-*.ninja 2>/dev/null | head -1)
         if [ -x "$ninja_bin" ] && [ -n "$combined" ]; then
-            timeout 10m "$ninja_bin" -f "$combined" -n -d explain "$TARGET" 2>&1 | grep -m 25 'ninja explain' || true
+            timeout 10m "$ninja_bin" -f "$combined" -n -d explain "$TARGET" 2>&1 |
+                awk '
+                    /^ninja explain: / {
+                        line = substr($0, 16)
+                        if (line ~ /^output .* doesn.t exist/) k = "missing output"
+                        else if (line ~ /^output .* older than most recent input/) k = "output older than input"
+                        else if (line ~ /^recorded mtime of .* older than most recent input/) k = "recorded mtime older than input"
+                        else if (line ~ /command line changed/) k = "command line changed"
+                        else if (line ~ /^deps for /) k = "deps"
+                        else if (line ~ /restat/) k = "restat"
+                        else k = "other"
+                        n[k]++
+                        if (shown[k]++ < 2) sample[k] = sample[k] "    " line "\n"
+                    }
+                    END {
+                        print "ninja explain summary:"
+                        for (k in n) printf "  %6d %s\n", n[k], k
+                        for (k in sample) printf "  sample (%s):\n%s", k, sample[k]
+                    }
+                ' || true
         fi
         # A full disk kills the runner before out/ can be saved: stop the build
         # first, the interrupt is then saved like a timeout. Checked often, the
