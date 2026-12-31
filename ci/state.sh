@@ -191,7 +191,7 @@ save() {
         $4 !~ /^out\/soong\/raw/ &&
         $4 !~ /\.ninja$/ { print substr($4, 5) }' out/.ninja_log 2>/dev/null |
         sort -u | while IFS= read -r p; do
-            [ -f "out/$p" ] && printf '%s\n' "$p"
+            if [ -e "out/$p" ] || [ -L "out/$p" ]; then printf '%s\n' "$p"; fi
         done > "$soong_list"
     if [ -s "$soong_list" ]; then
         echo "Saving $(wc -l < "$soong_list") build output(s) from out/soong"
