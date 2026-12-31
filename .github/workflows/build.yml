@@ -246,7 +246,13 @@ jobs:
           [ "$DISK_STOP" = true ] && why="the disk filled up; the next run would stop at the same point"
           [ -z "$why" ] && case $RC in 124|130) ;; *) why="the build failed (rc $RC), it was not a time-budget stop" ;; esac
           [ -z "$why" ] && [ "$STATE" != saved ] && why="out/ was not saved (${STATE:-unknown})"
-          [ -z "$why" ] && [ "${NINJA_MIN:-0}" -lt 20 ] && why="ninja ran only ${NINJA_MIN:-0} min, too little progress"
+          # A time-budget stop inside the Soong analysis (progress is the ~296
+          # bootstrap steps) has ninja_min=0 but is not a stalled build: the
+          # analysis restarts from the saved state on the next runner.
+          den=${PROGRESS##*/}
+          case "$den" in ''|*[!0-9]*) den=0 ;; esac
+          [ -z "$why" ] && [ "${NINJA_MIN:-0}" -lt 20 ] && [ "$den" -gt 1000 ] &&
+            why="ninja ran only ${NINJA_MIN:-0} min, too little progress"
           [ -z "$why" ] && [ "$chain" -le 0 ] && why="chain_left is 0"
           if [ -n "$why" ]; then
             echo "::warning::Not starting another run: $why"

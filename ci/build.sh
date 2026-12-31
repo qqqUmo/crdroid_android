@@ -107,9 +107,11 @@ ensure_disk_swap() {
     fi
     # The analysis peaks well above RAM + zram (Android 17 + crDroid: past
     # 16 GB RAM + 37 GB swap); add as much as the disk allows, keeping 8 GB free.
-    # zram is smaller now (12G), so allow more disk swap to keep the total.
+    # The build outputs are restored only after the analysis, so most of the
+    # disk is free here and the extra swap gives soong_build's large live heap
+    # room to finish instead of GC-thrashing once it reaches GOMEMLIMIT.
     local size=$(( ${avail:-0} - 8192 ))
-    [ "$size" -gt 34816 ] && size=34816
+    [ "$size" -gt 49152 ] && size=49152
     if ! swapon --show=NAME --noheadings | grep -qx /swapfile2 && [ "$size" -ge 2048 ]; then
         echo "Adding a ${size}M second swap file for the analysis (${avail}M free)"
         sudo fallocate -l "${size}M" /swapfile2 && sudo chmod 600 /swapfile2 && sudo mkswap -q /swapfile2 && sudo swapon -p 10 /swapfile2
@@ -126,7 +128,9 @@ limit_soong_memory() {
     [ -e "$nb.real" ] || mv "$nb" "$nb.real" || return
     mem=$(awk '/^MemTotal:/ {print int($2 / 1024)}' /proc/meminfo)
     swap=$(awk '/^SwapTotal:/ {print int($2 / 1024)}' /proc/meminfo)
-    # Leave room for the compressed zram pages and everything else
+    # Leave room for the compressed zram pages and everything else. The large
+    # headroom above the live heap matters: with the limit just above it, GC
+    # cycles run back-to-back over a swapped heap for hours (run 52731308490).
     lim=$(( mem + swap - 12288 ))
     printf '#!/bin/sh\nGOMEMLIMIT=%sMiB exec %s "$@"\n' "$lim" "$PWD/$nb.real" > "$nb"
     chmod 755 "$nb"
