@@ -44,22 +44,26 @@ BULK=(./target ./host ./soong/.intermediates)
 META_SKIP=(./soong)
 
 assets() {
-    local n list
+    local n out
     for n in 1 2 3 4 5; do
-        if list=$(gh release view "$TAG" -R "$REPO" --json assets --jq '.assets[].name' 2>/dev/null); then
-            printf '%s\n' "$list"
+        out=$(gh release view "$TAG" -R "$REPO" --json assets --jq '.assets[].name' 2>&1)
+        if [ $? = 0 ]; then
+            printf '%s\n' "$out"
             return 0
         fi
-        echo "Listing the release assets failed (attempt $n)" >&2
+        grep -qi 'not found' <<< "$out" && return 3
+        echo "Listing the release assets failed (attempt $n): $out" >&2
         sleep $((n * 10))
     done
     return 1
 }
 # The asset name prefix of the saved state: "s<epoch>." or "" (pre-generation
-# state). Fails when there is no saved state.
+# state). Fails when there is no saved state (1) or GitHub cannot be reached (2).
 generation() {
-    local list g
-    list=$(assets) || return 2
+    local list g grc
+    list=$(assets); grc=$?
+    [ "$grc" = 3 ] && return 1
+    [ "$grc" != 0 ] && return 2
     g=$(grep -oE '^s[0-9]+\.revisions\.txt$' <<< "$list" | sed 's/revisions\.txt$//' | sort -t s -k2 -n | tail -1)
     [ -n "$g" ] && { echo "$g"; return 0; }
     grep -qx revisions.txt <<< "$list"
