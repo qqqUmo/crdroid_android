@@ -43,12 +43,23 @@ BULK=(./target ./host ./soong/.intermediates)
 # (out-soong.tar.zst.*) so they keep their mtimes across runs.
 META_SKIP=(./soong)
 
-assets() { gh release view "$TAG" -R "$REPO" --json assets --jq '.assets[].name' 2>/dev/null; }
+assets() {
+    local n list
+    for n in 1 2 3 4 5; do
+        if list=$(gh release view "$TAG" -R "$REPO" --json assets --jq '.assets[].name' 2>/dev/null); then
+            printf '%s\n' "$list"
+            return 0
+        fi
+        echo "Listing the release assets failed (attempt $n)" >&2
+        sleep $((n * 10))
+    done
+    return 1
+}
 # The asset name prefix of the saved state: "s<epoch>." or "" (pre-generation
 # state). Fails when there is no saved state.
 generation() {
     local list g
-    list=$(assets)
+    list=$(assets) || return 2
     g=$(grep -oE '^s[0-9]+\.revisions\.txt$' <<< "$list" | sed 's/revisions\.txt$//' | sort -t s -k2 -n | tail -1)
     [ -n "$g" ] && { echo "$g"; return 0; }
     grep -qx revisions.txt <<< "$list"
@@ -70,8 +81,9 @@ download() {
 # A chunk streamed straight into tar cannot be retried, so each one is
 # downloaded to disk first, the next one while the current one is unpacked.
 fetch() {
-    local dir=/build/fetch chunks i pid
-    mapfile -t chunks < <(assets | grep "^$(re_escape "$1.tar.zst.")" | sort)
+    local dir=/build/fetch chunks i pid list
+    list=$(assets) || return 1
+    mapfile -t chunks < <(grep "^$(re_escape "$1.tar.zst.")" <<< "$list" | sort)
     [ ${#chunks[@]} -eq 0 ] && return 0
     rm -rf "$dir" && mkdir -p "$dir"
     download "${chunks[0]}" "$dir/${chunks[0]}" >&2 & pid=$!
@@ -89,14 +101,16 @@ fetch() {
 no_save() { touch /build/no-save-state; echo "::warning::$1; the saved state will not be replaced"; }
 
 restore() {
-    local dir=/build/state changed ex gen
+    local dir=/build/state changed ex gen grc
     # Freshly synced files are newer than the saved outputs. Age every source file,
     # then re-touch projects whose revision changed so only those get rebuilt.
     # Also on a first run: Siso (Android 17) records the exact input mtimes, so
     # the state it saves only matches the next run if both used the same ones.
     echo "Normalizing source mtimes"
     find . -path ./out -prune -o -path ./.repo -prune -o -exec touch -h -d "@$EPOCH" {} +
-    gen=$(generation) || { echo "No saved out/ state"; return 0; }
+    gen=$(generation); grc=$?
+    if [ "$grc" = 2 ]; then no_save "Listing the saved state failed"; return 1; fi
+    if [ "$grc" != 0 ]; then echo "No saved out/ state"; return 0; fi
     echo "$gen" > /build/state-generation
     echo "Saved state: ${gen:-pre-generation}"
     rm -rf "$dir" && mkdir -p "$dir"
@@ -107,15 +121,21 @@ restore() {
     for p in $changed; do [ -e "$p" ] && find "$p" -exec touch -h {} +; done
 
     mapfile -t ex < <(meta_excludes)
-    if assets | grep -q "^$(re_escape "${gen}out-meta.tar.zst.")"; then
+    local al
+    al=$(assets) || { no_save "Listing the saved state failed"; return 1; }
+    if grep -q "^$(re_escape "${gen}out-meta.tar.zst.")" <<< "$al"; then
         echo "Restoring out/ without the build outputs"
         fetch "${gen}out-meta" | zstd -dc -T0 | tar -x -C out "${ex[@]}"
-    else
+    elif grep -q "^$(re_escape "${gen}out.tar.zst.")" <<< "$al"; then
         echo "Restoring out/ without the build outputs (from a full archive)"
         fetch "${gen}out" | zstd -dc -T0 | tar -x -C out "${ex[@]}"
+    else
+        no_save "No out/ archive found in the saved state"
+        rm -rf out/* out/.[!.]*
+        return 1
     fi || { no_save "Restoring out/ failed, building from scratch"; rm -rf out/* out/.[!.]*; return 1; }
     rm -rf out/soong
-    if assets | grep -q "^$(re_escape "${gen}out-soong.tar.zst.")"; then
+    if grep -q "^$(re_escape "${gen}out-soong.tar.zst.")" <<< "$al"; then
         echo "Restoring out/soong build outputs"
         fetch "${gen}out-soong" | zstd -dc -T0 | tar -x -C out ||
             { no_save "Restoring out/soong build outputs failed"; rm -rf out/soong; return 1; }

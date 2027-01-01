@@ -610,6 +610,21 @@ progress=$(grep -oE '^\[ *[0-9]+% [0-9]+/[0-9]+' /build/build.log 2>/dev/null | 
 st=none
 if [ "$rc" != 0 ]; then
     rm -f /build/ballast
+    # Keep the ninja logs compact under the full manifest. The Soong analysis
+    # builds a bootstrap manifest, and ninja's automatic deps-log recompaction
+    # there drops the entries of the main build's edges (clang, rustc, ...), so
+    # the next run had to rebuild tens of thousands of them.
+    if [ ! -f /build/no-save-state ] && [ ! -f /build/bulk-pending ]; then
+        ninja_bin=prebuilts/build-tools/linux-x86/bin/ninja
+        combined=$(ls out/combined-*.ninja 2>/dev/null | head -1)
+        if [ -x "$ninja_bin" ] && [ -n "$combined" ]; then
+            echo "Compacting the ninja logs before saving the state"
+            start=$(date +%s)
+            timeout 10m "$ninja_bin" -f "$combined" -t recompact ||
+                echo "::warning::ninja recompact failed, saving the uncompacted state"
+            echo "ninja recompact took $(( $(date +%s) - start ))s"
+        fi
+    fi
     publish_status "$attempt" "$rc" saving-state
     if /build/ci-state.sh save; then st=state-saved; else st=state-save-failed; fi
     # Free the disk so the ccache can still be saved.
