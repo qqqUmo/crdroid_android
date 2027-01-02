@@ -1,0 +1,182 @@
+run: https://github.com/qqqUmo/crdroid_android/actions/runs/53294391026
+attempt: 1  rc: 124  state: state-saved  time: 2027-01-02T17:42:18Z  minutes_left: -51
+/dev/root       145G   48G   97G  33% /
+/dev/loop0      300G   35G  264G  12% /build/src
+---- preparation ----
+== preparation, attempt 1 13:18:18
+prebuilts/clang/host/linux-x86/clang-r574158 is not in the synced tree, assuming it is unused
+Pruning prebuilts/clang/host/linux-x86/clang-r547379 (keeping: clang-r574158 clang-r584948 clang-r584948b clang-r596125)
+Pruning prebuilts/clang/host/linux-x86/clang-r563880c (keeping: clang-r574158 clang-r584948 clang-r584948b clang-r596125)
+Pruning prebuilts/rust-toolchain/linux-musl-x86/1.91.1 (default is 1.93.1)
+Pruning prebuilts/rust-toolchain/linux-musl-x86/1.92.0 (default is 1.93.1)
+Pruning prebuilts/rust-toolchain/linux-x86/1.91.1 (default is 1.93.1)
+Pruning prebuilts/rust-toolchain/linux-x86/1.92.0 (default is 1.93.1)
+Normalizing source mtimes
+Saved state: s1798889793.
+Projects changed since the saved state:
+Restoring out/ without the build outputs
+Warning : decompression does not support multi-threading
+Restoring out/soong build outputs
+Warning : decompression does not support multi-threading
+1.9G	out
+/dev/root       145G   60G   85G  42% /
+/dev/loop1      400G  9.0M  398G   1% /build/src/out
+cts present: yes
+[+] KProfiles: device.mk + sepolicy patched
+[+] ROM debloat: BasicDreams HTMLViewer PrintRecommendationService PrintSpooler (2 file(s))
+[+] Default settings: 3 resource(s)
+---- errors ----
+605:[  0% 13/130654] //external/rust/android-crates-io/crates/thiserror:libthiserror raw libthiserror.rlib.soong_deps [linux_glibc]
+606-[  0% 14/130653] //external/rust/android-crates-io/crates/protobuf-support:libprotobuf_support raw libprotobuf_support.rlib.soong_deps [linux_glibc]
+607-[  0% 15/130652] //external/rust/android-crates-io/crates/bytes:libbytes raw libbytes.rlib.soong_deps [linux_glibc]
+608-[  0% 16/130651] //external/rust/android-crates-io/crates/once_cell:libonce_cell raw libonce_cell.rlib.soong_deps [linux_glibc]
+609-[  0% 17/130650] //external/rust/android-crates-io/crates/protobuf:copy_protobuf_build_out raw genrule.sbox.textproto
+610-[  0% 18/130640] //external/rust/android-crates-io/crates/protobuf:libprotobuf raw libprotobuf.rlib.soong_deps [linux_glibc]
+611-[  0% 19/130639] //tools/metalava/metalava-model:metalava-model raw classpath.rsp [linux_glibc common]
+--
+1519:[  0% 927/115994] //external/rust/android-crates-io/crates/thiserror:libthiserror raw libthiserror.rlib.soong_deps [apex31]
+1520-[  0% 928/115993] //external/rust/android-crates-io/crates/protobuf-support:libprotobuf_support raw libprotobuf_support.rlib.soong_deps [apex31]
+1521-[  0% 929/115992] //external/rust/android-crates-io/crates/bytes:libbytes raw libbytes.rlib.soong_deps [apex31]
+1522-[  0% 930/115991] //external/rust/android-crates-io/crates/once_cell:libonce_cell raw libonce_cell.rlib.soong_deps [apex31]
+1523-[  0% 931/115990] //packages/modules/Permission/service:statslog-service-permission-java-gen raw genrule.sbox.textproto
+1524-[  0% 932/115989] //external/rust/android-crates-io/crates/protobuf:libprotobuf raw libprotobuf.rlib.soong_deps [apex31]
+1525-[  0% 933/115988] //packages/modules/Permission/PermissionController:statslog-permissioncontroller-java-gen raw genrule.sbox.textproto
+--
+1720:[  1% 1128/111766] //external/rust/android-crates-io/crates/thiserror:libthiserror raw libthiserror.rlib.soong_deps
+1721-[  1% 1129/111765] //external/rust/android-crates-io/crates/protobuf-support:libprotobuf_support raw libprotobuf_support.rlib.soong_deps
+1722-[  1% 1130/111764] //external/rust/android-crates-io/crates/bytes:libbytes raw libbytes.rlib.soong_deps
+1723-[  1% 1131/111763] //external/rust/android-crates-io/crates/once_cell:libonce_cell raw libonce_cell.rlib.soong_deps
+1724-[  1% 1132/111762] //external/rust/android-crates-io/crates/protobuf:libprotobuf raw libprotobuf.rlib.soong_deps
+1725-[  1% 1133/111761] //external/dagger2:hilt_android raw classpath.rsp [apex31]
+1726-[  1% 1134/111761] //frameworks/base/packages/SettingsLib/DataStore:SettingsLibDataStore raw classpath.rsp [apex34]
+--
+3122:[  2% 2530/105966] //external/rust/android-crates-io/crates/thiserror:libthiserror raw libthiserror.rlib.soong_deps
+3123-[  2% 2531/105965] //external/tensorflow:libtflite_mutable_schema raw genrule.sbox.textproto
+3124-[  2% 2532/105957] //external/rust/android-crates-io/crates/protobuf-support:libprotobuf_support raw libprotobuf_support.rlib.soong_deps
+3125-[  2% 2533/105956] //prebuilts/sdk:framework-crashrecovery-incompatibilities.api.public.latest raw genrule.sbox.textproto
+3126-[  2% 2534/105955] //packages/modules/CrashRecovery/framework:framework-crashrecovery.stubs.source raw metalava_exportable.sbox.textproto
+3127-[  2% 2535/105955] //external/rust/android-crates-io/crates/bytes:libbytes raw libbytes.rlib.soong_deps
+3128-[  2% 2536/105954] //prebuilts/sdk:framework-sdksandbox-incompatibilities.api.public.latest raw genrule.sbox.textproto
+--
+3386:[  2% 2794/105783] //external/rust/android-crates-io/crates/thiserror:libthiserror raw libthiserror.rlib.soong_deps [apex36]
+3387-[  2% 2795/105782] //prebuilts/sdk:framework-telecom-incompatibilities.api.module-lib.latest raw genrule.sbox.textproto
+3388-[  2% 2796/105781] //prebuilts/sdk:framework-telecom-removed.api.module-lib.latest raw genrule.sbox.textproto
+3389-[  2% 2797/105780] //packages/modules/Telephony/telecom/framework:framework-telecom.stubs.source.module_lib raw metalava_exportable.sbox.textproto
+3390-[  2% 2798/105780] //external/rust/android-crates-io/crates/protobuf-support:libprotobuf_support raw libprotobuf_support.rlib.soong_deps [apex36]
+3391-[  2% 2799/105779] //external/rust/android-crates-io/crates/memchr:libmemchr raw libmemchr.rlib.soong_deps [apex10000_p]
+3392-[  2% 2800/105778] //prebuilts/rust-toolchain/linux-x86:libgimli.rust_sysroot raw libgimli.rust_sysroot.rlib.soong_deps [apex33]
+--
+3461:[  2% 2869/105718] //external/rust/android-crates-io/crates/thiserror:libthiserror raw libthiserror.rlib.soong_deps [apex34]
+3462-[  2% 2870/105717] //external/rust/android-crates-io/crates/protobuf-support:libprotobuf_support raw libprotobuf_support.rlib.soong_deps [apex34]
+3463-[  2% 2871/105716] //prebuilts/rust-toolchain/linux-x86:libcore.rust_sysroot raw libcore.rust_sysroot.rlib.soong_deps [apex10000]
+3464-[  2% 2872/105715] //external/rust/android-crates-io/crates/zerofrom-derive:libzerofrom_derive raw libzerofrom_derive.so.soong_deps [linux_glibc]
+3465-[  2% 2873/105714] //external/rust/android-crates-io/crates/aho-corasick:libaho_corasick raw libaho_corasick.dylib.so.soong_deps
+3466-[  2% 2874/105711] //external/rust/android-crates-io/crates/serde_core:libserde_core raw libserde_core.dylib.so.soong_deps [apex36]
+3467-[  2% 2875/105710] //external/rust/android-crates-io/crates/once_cell:libonce_cell raw libonce_cell.rlib.soong_deps [apex34]
+--
+3498:[  2% 2906/105622] //external/rust/android-crates-io/crates/thiserror:libthiserror raw libthiserror.dylib.so.soong_deps [apex36]
+3499-[  2% 2907/105621] //external/rust/android-crates-io/crates/protobuf-support:libprotobuf_support raw libprotobuf_support.dylib.so.soong_deps [apex36]
+3500:[  2% 2908/105620] //external/rust/android-crates-io/crates/thiserror:libthiserror raw libthiserror.dylib.so.soong_deps
+3501-[  2% 2909/105617] //packages/modules/OnDevicePersonalization/federatedcompute/apk:statslog-federatedcompute-java-gen raw genrule.sbox.textproto
+3502-[  2% 2910/105616] //external/rust/android-crates-io/crates/memchr:libmemchr raw libmemchr.rlib.soong_deps [apex34]
+3503-[  2% 2911/105615] //packages/modules/OnDevicePersonalization/federatedcompute:federatedcompute-fbs raw genrule.sbox.textproto
+3504-[  2% 2912/105614] //external/rust/android-crates-io/crates/protobuf-support:libprotobuf_support raw libprotobuf_support.dylib.so.soong_deps
+3505-[  2% 2913/105612] //external/rust/android-crates-io/crates/regex-automata:libregex_automata raw libregex_automata.dylib.so.soong_deps
+3506-[  2% 2914/105610] //packages/apps/ThemePicker:ThemePickerLib raw classpath.rsp
+--
+3539:[  2% 2947/105362] //external/rust/android-crates-io/crates/thiserror:libthiserror raw libthiserror.rlib.soong_deps
+3540-[  2% 2948/105361] //external/rust/android-crates-io/crates/protobuf-support:libprotobuf_support raw libprotobuf_support.rlib.soong_deps
+3541-[  2% 2949/105360] //external/rust/android-crates-io/crates/displaydoc:libdisplaydoc raw libdisplaydoc.so.soong_deps [linux_glibc]
+3542-[  2% 2950/105359] //external/rust/android-crates-io/crates/once_cell:libonce_cell raw libonce_cell.rlib.soong_deps
+3543-[  2% 2951/105358] //external/rust/android-crates-io/crates/mockall_derive:libmockall_derive raw libmockall_derive.so.soong_deps [linux_glibc]
+3544-[  2% 2952/105357] //external/rust/android-crates-io/crates/regex-automata:libregex_automata raw libregex_automata.rlib.soong_deps
+3545-[  2% 2953/105356] //packages/apps/Launcher3:Launcher3QuickStepLib raw classpath.rsp
+--
+27378:frameworks/base/packages/SystemUI/src/com/android/systemui/temporarydisplay/TemporaryViewDisplayController.kt:90:43: warning: 'static field TYPE_SYSTEM_ERROR: Int' is deprecated. Deprecated in Java.
+27379-        type = WindowManager.LayoutParams.TYPE_SYSTEM_ERROR
+27380-                                          ^^^^^^^^^^^^^^^^^
+27381-frameworks/base/packages/SystemUI/src/com/android/systemui/temporarydisplay/TemporaryViewDisplayController.kt:218:45: warning: 'val isScreenOn: Boolean' is deprecated. Deprecated in Java.
+27382-        val newWakeLock = if (!powerManager.isScreenOn) {
+27383-                                            ^^^^^^^^^^
+27384-frameworks/base/packages/SystemUI/src/com/android/systemui/temporarydisplay/TemporaryViewDisplayController.kt:223:34: warning: 'static field FULL_WAKE_LOCK: Int' is deprecated. Deprecated in Java.
+---- tail ----
+[  8% 9197/103810] //frameworks/av/media/libmedia:libmedia strip libmedia.so
+[  8% 9198/103810] //frameworks/av/media/libmedia:libmedia_omx_client strip libmedia_omx_client.so
+[  8% 9199/103810] //frameworks/av/media/aconfig:aconfig_mediacodec_flags_c_lib strip aconfig_mediacodec_flags_c_lib.so
+[  8% 9200/103810] //frameworks/av/media/codec2/sfplugin:libsfplugin_ccodec generate toc libsfplugin_ccodec.so
+[  8% 9201/103810] //art/compiler:libartd-compiler clang++ optimizing/intrinsic_objects.cc [apex31]
+[  8% 9202/103810] //frameworks/av/media/libstagefright:libstagefright_framecapture_utils generate toc libstagefright_framecapture_utils.so
+[  8% 9203/103810] //frameworks/av/media/libmedia:libmedia generate toc libmedia.so
+[  8% 9204/103806] //frameworks/av/media/aconfig:aconfig_mediacodec_flags_c_lib generate toc aconfig_mediacodec_flags_c_lib.so
+[  8% 9205/103806] //frameworks/av/media/libmedia:libmedia_omx_client generate toc libmedia_omx_client.so
+[  8% 9206/103806] //frameworks/av/media/codec2/sfplugin:libsfplugin_ccodec copy libsfplugin_ccodec.so
+[  8% 9207/103806] //frameworks/av/media/libstagefright/webm:libstagefright_webm static link libstagefright_webm.a
+[  8% 9208/103806] //frameworks/av/media/module/extractors:android.media.extractor.flags-aconfig-cc static link android.media.extractor.flags-aconfig-cc.a
+[  8% 9209/103806] //frameworks/av/media/libstagefright:libstagefright_framecapture_utils copy libstagefright_framecapture_utils.so
+[  8% 9210/103806] //frameworks/base:com.android.media.flags.editing-aconfig-cc static link com.android.media.flags.editing-aconfig-cc.a
+[  8% 9211/103806] //frameworks/av/media/aconfig:aconfig_mediacodec_flags_c_lib copy aconfig_mediacodec_flags_c_lib.so
+[  8% 9212/103806] //frameworks/av/media/libmedia:libmedia copy libmedia.so
+[  8% 9213/103806] //frameworks/av/media/libmedia:libmedia_omx_client copy libmedia_omx_client.so
+[  8% 9214/103806] //art/compiler:libartd-compiler clang++ optimizing/builder.cc [apex31]
+[  8% 9215/103806] //art/runtime:libartd-runtime clang++ jni/java_vm_ext.cc [apex31]
+[  8% 9216/103806] //art/runtime:libartd-runtime clang++ runtime.cc [apex31]
+[  8% 9217/103806] //art/build/flags:art-aconfig-flags-lib clang++ com_android_art_flags.cc [apex31]
+[  8% 9218/103806] //art/build/flags:art-aconfig-rw-flags-lib clang++ com_android_art_rw_flags.cc [apex31]
+[  8% 9219/103806] //libcore:libcore-aconfig-flags-native-lib clang++ com_android_libcore.cc [apex31]
+[  8% 9220/103806] //art/runtime:libartd-runtime clang++ interpreter/interpreter.cc [apex31]
+[  8% 9221/103806] //art/compiler:libartd-compiler clang++ debug/elf_debug_writer.cc [apex31]
+[  8% 9222/103806] //art/runtime:libartd-runtime clang++ gc/collector/concurrent_copying.cc [apex31]
+[  8% 9223/103806] //art/compiler:libartd-compiler clang++ optimizing/profiling_info_builder.cc [apex31]
+[  8% 9224/103806] //art/runtime:libartd-runtime clang++ gc/heap.cc [apex31]
+[  8% 9225/103806] //art/runtime:libartd-runtime clang++ thread.cc [apex31]
+[  8% 9226/103806] //art/build/flags:art-aconfig-flags-lib static link art-aconfig-flags-lib.a [apex31]
+[  8% 9227/103806] //libcore:libcore-aconfig-flags-native-lib static link libcore-aconfig-flags-native-lib.a [apex31]
+[  8% 9228/103806] //art/build/flags:art-aconfig-rw-flags-lib static link art-aconfig-rw-flags-lib.a [apex31]
+[  8% 9229/103806] //art/compiler:libartd-compiler clang++ optimizing/scheduler_arm64.cc [apex31]
+[  8% 9230/103806] //external/android_onboarding/java/com/android/onboarding/tasks/utils:android_onboarding.tasks.utils aapt2 link
+[  8% 9231/103806] //art/libartbase:libartbased link libartbased.so [apex31]
+[  8% 9232/103806] //art/runtime:libartd-runtime clang++ native/dalvik_system_DexFile.cc [apex31]
+[  8% 9233/103806] //external/android_onboarding/java/com/android/onboarding/tasks/utils:android_onboarding.tasks.utils ResourceProcessorBusyBox
+[  8% 9234/103806] //art/compiler:libartd-compiler clang++ optimizing/instruction_builder.cc [apex31]
+[  8% 9235/103806] //art/compiler:libartd-compiler clang++ optimizing/intrinsics_arm_vixl.cc [apex31]
+[  8% 9236/103806] //art/runtime:libartd-runtime clang++ interpreter/interpreter_switch_impl0.cc [apex31]
+[  8% 9237/103806] //art/runtime:libartd-runtime clang++ gc/space/image_space.cc [apex31]
+[  8% 9238/103806] //external/android_onboarding/java/com/android/onboarding/contracts/annotations:android_onboarding.contracts.annotations turbine apt
+[  8% 9239/103806] //art/runtime:libartd-runtime clang++ runtime_image.cc [apex31]
+[  8% 9240/103806] //art/runtime:libartd-runtime clang++ entrypoints/entrypoint_utils.cc [apex31]
+[  8% 9241/103806] //art/runtime:libartd-runtime clang++ gc/accounting/mod_union_table.cc [apex31]
+[  8% 9242/103806] //art/compiler:libartd-compiler clang++ optimizing/intrinsics_arm64.cc [apex31]
+[  8% 9243/103806] //art/runtime:libartd-runtime clang++ stack.cc [apex31]
+[  8% 9244/103806] //art/compiler:libartd-compiler clang++ optimizing/nodes.cc [apex31]
+[  8% 9245/103806] //packages/apps/Launcher3:Launcher3QuickStepLib kapt stubs
+[  8% 9246/103806] //art/runtime:libartd-runtime clang++ fault_handler.cc [apex31]
+[  8% 9247/103806] //art/runtime:libartd-runtime clang++ interpreter/unstarted_runtime.cc [apex31]
+[  8% 9248/103806] //art/compiler:libartd-compiler clang++ optimizing/block_builder.cc [apex31]
+[  8% 9249/103806] //external/android_onboarding/java/com/android/onboarding/tasks/utils:android_onboarding.tasks.utils kotlinc
+[  8% 9250/103806] //art/runtime:libartd-runtime clang++ jni/jni_internal.cc [apex31]
+[  8% 9251/103806] //art/runtime:libartd-runtime clang++ jit/jit_code_cache.cc [apex31]
+[  8% 9252/103806] //art/runtime:libartd-runtime clang++ mirror/var_handle.cc [apex31]
+[  8% 9253/103806] //art/compiler:libartd-compiler clang++ optimizing/code_generation_data.cc [apex31]
+[  8% 9254/103806] //art/runtime:libartd-runtime clang++ jit/jit.cc [apex31]
+[  8% 9255/103806] //art/compiler:libartd-compiler clang++ optimizing/inliner.cc [apex31]
+[  8% 9256/103806] //art/compiler:libartd-compiler clang++ optimizing/instruction_simplifier.cc [apex31]
+[  8% 9257/103806] //art/runtime:libartd-runtime clang++ interpreter/interpreter_common.cc [apex31]
+[  8% 9258/103806] //art/compiler:libartd-compiler clang++ optimizing/optimizing_compiler.cc [apex31]
+[  8% 9259/103806] //art/runtime:libartd-runtime clang++ dex/dex_file_annotations.cc [apex31]
+[  8% 9260/103806] //art/compiler:libartd-compiler clang++ optimizing/stack_map_stream.cc [apex31]
+[  8% 9261/103806] //art/compiler:libartd-compiler clang++ driver/compiler_options.cc [apex31]
+[  8% 9262/103806] //art/runtime:libartd-runtime clang++ mirror/class.cc [apex31]
+[  8% 9263/103806] //art/runtime:libartd-runtime clang++ entrypoints/quick/quick_alloc_entrypoints.cc [apex31]
+[  8% 9264/103806] //external/android_onboarding/java/com/android/onboarding/contracts/annotations:android_onboarding.contracts.annotations kotlinc
+external/android_onboarding/java/com/android/onboarding/contracts/annotations/OnboardingNode.kt:38:71: warning: 'static enum entry INVISIBLE: ForegroundOnboardingNode.UiType' is deprecated. Do not create new invisible UIs. Use http://___ to discuss alternative options.
+    ForegroundOnboardingNode(uiType = ForegroundOnboardingNode.UiType.INVISIBLE, empty = true),
+                                                                      ^^^^^^^^^
+[  8% 9265/103806] //art/runtime:libartd-runtime clang++ entrypoints/quick/quick_trampoline_entrypoints.cc [apex31]
+[  8% 9266/103806] //packages/providers/MediaProvider/photopicker:PhotopickerLib kotlinc [apex31]
+[  8% 9267/103806] //art/runtime:libartd-runtime clang++ jit/small_pattern_matcher.cc [apex31]
+16:50:35 Got signal: interrupt
+ninja: build stopped: interrupted by user.
+16:50:37 ninja failed with: signal: interrupt
+
+#### failed to build some targets (01:25:02 (hh:mm:ss)) ####
+
